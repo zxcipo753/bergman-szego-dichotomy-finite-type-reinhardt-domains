@@ -1,0 +1,39 @@
+{
+  "title": "The Bergman and Szegő projections on finite-type Reinhardt domains",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "The preprint proves that the Bergman and Szegő projections on smooth bounded pseudoconvex Reinhardt domains of finite type share a common L^p range. Both projections are bounded either for every finite exponent greater than one or only for p = 2. The paper gives a geometric criterion, sharp dimension-dependent type thresholds and an attained Sobolev loss on a type-eight family. The release includes the manuscript, its LaTeX source and a Python program for finite algebraic checks and numerical integration.",
+  "keywords": [
+    "Several complex variables",
+    "Bergman projection",
+    "Szegő projection",
+    "Reinhardt domains",
+    "Finite type",
+    "Sobolev regularity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/bergman-szego-dichotomy-finite-type-reinhardt-domains",
+      "relation": "isVersionOf",
+      "scheme": "url"
+    }
+  ]
+}

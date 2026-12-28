@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this release using the metadata below."
+type: dataset
+title: "The Bergman and Szegő projections on finite-type Reinhardt domains"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://github.com/zxcipo753/bergman-szego-dichotomy-finite-type-reinhardt-domains"
+keywords:
+  - "Several complex variables"
+  - "Bergman projection"
+  - "Szegő projection"
+  - "Reinhardt domains"
+  - "Finite type"
+  - "Sobolev regularity"

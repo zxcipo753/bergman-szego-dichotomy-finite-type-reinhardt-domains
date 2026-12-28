@@ -1,0 +1,2427 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,enumitem,microtype}
+\usepackage[textwidth=6.24in,textheight=8.86in,hmarginratio=1:1,top=1.02in,
+            headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{23,46,72}
+\usepackage[unicode,colorlinks=true,allcolors=linkink,allbordercolors=linkink,
+            bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={The Bergman and Szeg\H{o} projections on finite-type Reinhardt domains},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Several complex variables},
+  pdfkeywords={Bergman projection, Szeg\H{o} projection, Reinhardt domains,
+               finite type, Sobolev regularity}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Bergman and Szeg\H{o} projections on Reinhardt domains}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlist{leftmargin=*,itemsep=2pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{label=$\bullet$}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\sect}[1]{Section~\ref{sec:#1}}
+\newcommand{\subsect}[1]{\S\,\ref{sub:#1}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi}\,\nolinkurl{#1}}}
+
+\title{The Bergman and Szeg\H{o} projections\\on finite-type Reinhardt domains}
+\author{Peiwei Wu and Qian Peng\thanks{Corresponding author. E-mail: qianpeng@student.unimelb.edu.au}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a smooth bounded pseudoconvex Reinhardt domain of finite type, the
+Bergman projection in volume and the Szeg\H{o} projection in surface area
+have the same $L^p$ range. Either both are bounded for every $1<p<\infty$
+or both are bounded only for $p=2$. The absolute Bergman operator has
+the same range. We characterize the two cases by the behavior of the
+sum of logarithmic radii on faces of limiting cones. For regular
+polynomial data with algebraic coefficients this gives a finite decision
+procedure. The least maximum type permitting failure is eight in
+dimension three and six in every higher dimension. Each orthogonal
+projection has the same range at every fixed nonnegative Sobolev order.
+On a type-eight family the sharp loss for both projections is
+$|1/2-1/p|/8$ derivatives, and the endpoint estimate holds.
+\end{abstract}
+
+\section*{Introduction and main results}
+\pdfbookmark[1]{Introduction and main results}{intro}
+
+A rotation of one coordinate preserves both volume and boundary area
+on a Reinhardt domain. It follows that the two orthogonal projections
+decompose into Laurent characters. A single character can detect
+failure of boundedness, but a bound on every character leaves the
+summation problem open. We prove that, under a finite-type hypothesis,
+these individual tests determine the full range of both projections.
+The proof also explains why an intermediate interval of exponents
+cannot occur.
+
+Throughout, $G\subset\mathbb C^n$ is a bounded connected domain.
+Write $P_G$ for the orthogonal projection of $L^2(G,dV)$ onto the
+Bergman space $A^2(G)$, and $S_{\partial G}$ for the orthogonal projection
+of $L^2(\partial G,d\sigma)$ onto the closure of smooth holomorphic
+traces. Here $dV$ is Lebesgue volume and $d\sigma$ is Euclidean surface
+area. With $K_G$ the Bergman kernel, put
+\[
+ P_G^+ f(z)=\int_G |K_G(z,w)| f(w)\,dV(w).
+\]
+We take $1<p<\infty$, write $q=p/(p-1)$, and require estimates initially
+on the intersection with the underlying Hilbert space. We denote the
+$L^p$ range of $P_G$ by $I(G)$. Type means D'Angelo $1$-type, the
+supremum of the order of contact of a nonconstant holomorphic curve
+germ divided by its multiplicity. Maximum type refers to the supremum
+over the boundary. A Laurent monomial $z^\nu$, $\nu\in\mathbb Z^n$,
+is admissible if $\nu_j\ge0$ whenever $G$ meets $\{z_j=0\}$. As we
+show in \subsect{characters}, these monomials span the holomorphic
+character spaces for both measures.
+
+\begin{theorem}[Common range]\label{thm:range}
+Let $G$ be a smoothly bounded pseudoconvex Reinhardt domain of finite
+type. The following four sets of exponents coincide.
+\begin{enumerate}
+\item The $L^p$ range of $P_G$.
+\item The $L^p$ range of $P_G^+$.
+\item The $L^p$ range of $S_{\partial G}$.
+\item The exponents for which the rank-one projections onto the admissible
+Laurent monomials are uniformly bounded on $L^p$, in either volume or area.
+\end{enumerate}
+Their common value is either $(1,\infty)$ or $\{2\}$. In the latter case
+both orthogonal projections fail restricted weak type at every other
+exponent. For each of the orthogonal Bergman and Szeg\H{o} projections,
+with ordinary volume and area respectively, the range of
+$W^{s,p}\to W^{s,p}$ equals $I(G)$ for every fixed $s\ge0$.
+\end{theorem}
+
+The $L^p$ assertion allows an arbitrary rotation-invariant surface
+density bounded above and below by positive constants in the definition
+of the orthogonal projection. Coordinates whose zero planes miss $G$
+need not admit contractions. The geometric criterion in \subsect{cone}
+also gives a direct proof of the dichotomy for a smooth pseudoconvex
+Reinhardt domain with a regular polynomial defining equation. For
+real algebraic coefficients and a specified semialgebraic domain it
+is a terminating decision procedure, even for signed coefficients.
+
+\begin{remark}
+The Sobolev assertion concerns $P_G$ and $S_{\partial G}$ alone.
+For instance, on the unit disk $\mathbb D$ direct angular integration
+gives, for $0<r=|z|<1$,
+\[
+ P_{\mathbb D}^+1(z)
+ =\frac{1}{\pi}\int_{\mathbb D}\frac{dV(w)}{|1-z\bar w|^2}
+ =\sum_{j\ge0}\frac{r^{2j}}{j+1}
+ =-\frac{\log(1-r^2)}{r^2}.
+\]
+The radial derivative is at least $r/(1-r^2)$ by the series, so the
+image of the constant function is outside $W^{1,2}(\mathbb D)$.
+\end{remark}
+
+\begin{theorem}[Type thresholds]\label{thm:type}
+Under the hypotheses of Theorem~\ref{thm:range}, the range is full for
+$n\le2$. The least possible maximum type for which $I(G)=\{2\}$ is
+eight when $n=3$ and six when $n\ge4$.
+\end{theorem}
+
+\begin{theorem}[Sharp loss]\label{thm:sharp}
+For $n\ge3$ let
+\[
+ \Omega=\bigl\{(z_1,z_2,W)\in\mathbb C^2\times\mathbb C^{n-2}:
+ |z_1|^8+|z_2|^8+|z_1 z_2^2|^2+\|W\|^2<1\bigr\}.
+\]
+For $A=P_\Omega$ or $S_{\partial\Omega}$ and $s,t\ge0$, the map
+$A:W^{t,p}\to W^{s,p}$ is bounded if and only if
+\[
+ t-s\ge\frac{|1/2-1/p|}{8}.
+\]
+\end{theorem}
+
+We use Bessel potential spaces, by restriction in the domain and
+intrinsically on its boundary. For instance, at $p=4$ the exact loss
+on $\Omega$ is $1/32$ of a derivative. Constants in $\lesssim$ and
+$\asymp$ may depend on the fixed domain, exponents and orders.
+They are uniform in frequencies and scale parameters unless otherwise
+specified.
+
+\paragraph{Background and plan of the proof.}
+The positive theory on convex domains of finite type includes both
+the Bergman and Szeg\H{o} projections~\cite{MSB,MSS}.
+For type on Reinhardt domains see Fu, Isaev and Krantz~\cite{FIK}.
+The type-eight volume example and the interior compression used
+in \sect{I} are due to Wu and Peng~\cite{WP}. We give the complete
+argument and extend the compression to Euclidean surface area using
+the Poisson integral on normal disks.
+
+The key geometric issue is that a mixed monomial may allow two small
+radii to change by reciprocal powers while its own size stays fixed.
+The character norm records the change of their product. In
+\subsect{characters} we express the uniform character bound as a strict
+supporting-plane inequality. In \subsect{chords} and \subsect{cone}
+we extract the possible long displacements in logarithmic coordinates
+and change the supporting frequency on an exposed face of a limiting
+cone. If the inequality fails for one exponent, this produces failure
+at every $p\ne2$. In \subsect{bands} and \subsect{boundary} we sum the
+modes. The absence of normal integration on the boundary requires a
+maximal estimate for entire angular bands.
+
+The proof of Theorem~\ref{thm:type} occupies Sections~\ref{sec:V}
+and~\ref{sec:VI}. The separate argument in \sect{IV} treats the
+absolute volume operator in dimension three without symmetry.
+Sections~\ref{sec:II} and~\ref{sec:VII} give necessary estimates and
+Hilbert gains for the two domains of \sect{I}. Finally, \sect{VIII}
+proves Theorem~\ref{thm:sharp} and the Sobolev assertion of
+Theorem~\ref{thm:range}.
+
+\section{Interior tests for both projections}\label{sec:I}
+
+Fix $n\ge3$ and put $u=|z_1|^2$ and $v=|z_2|^2$. In the domain $\Omega$ of
+Theorem~\ref{thm:sharp} write $w=1-W_1$ and $\eta=(W_2,\ldots,W_{n-2})$, omitting
+$\eta$ when $n=3$. We treat $\Omega$ together with a second domain $D_*$ by writing
+both in the form
+\[
+ H+|w|^2(1+B)<2\Re w,\qquad H=u^4+v^4+uv^2+|\eta|^2,
+\]
+where $B=0$ for $\Omega$ and $B=u+v+|z_1+z_2|^2$ for $D_*$. Both domains are bounded
+and connected by contraction in the tangential coordinates followed by motion in the
+normal disk. The radial derivative of the defining function is positive on the boundary
+off zero by homogeneity and the boundary equation. At zero the linear normal term gives
+smoothness. The defining functions are sums of squared moduli of holomorphic
+polynomials minus $2\Re w$.
+
+For a nonconstant holomorphic curve of minimum component order $l$ about its base
+point, the first order $m_0$ of change in the vector of polynomials is at most $4l$ by
+the pure powers and linear coordinates. The coefficient of $|\zeta|^{2m_0}$ in the
+pullback is a strictly positive squared norm. Thus the type is at most eight, with
+equality on the $z_1$ axis at zero. For $D_*$ off zero, $w\ne0$ on the boundary and the
+differentials of $w,\eta,wz_1,wz_2$ span, giving strict pseudoconvexity there.
+
+We use Lebesgue volume and Euclidean surface area. Put $L_t=1+|\log t|$, $m=z_2$, and
+for small $t>0$ set
+\[
+ U_t=\{H<t/4,\ |w-t|<t/4\},\qquad
+ g_t=m(2t/(t+w))^{n+1}.
+\]
+On $U_t$ the boundary distance is comparable to $t$ by the defining function. In
+coordinates centered at $w=t$, the angular Fourier component of $g_t$ with
+index $(0,1,0,\ldots,0)$ equals $m$.
+
+For $d\mu$ equal to volume or area let $b=0$ or $1$, respectively. Then
+\begin{equation}\label{eq:1}
+ \|g_t\|_{L^2(d\mu)}^2\lesssim t^{n-b}L_t.
+\end{equation}
+Indeed the part $|w|<s$ costs $O(s^{2-b})$ in the normal variable. For area use the
+smooth graph in $\Re w$ near zero, since the entire slice tends to zero. The $\eta$
+cost is $O(s^{n-3})$. The last weighted integral is bounded by $C\int_0^C
+v\min(C,2s/v^2)\,dv=O(s L_s)$. Enlarge the constant for larger $s$ in a fixed bounded
+interval. Sum shells using $|t+w|\gtrsim t+|w|$.
+
+Let $T$ be restriction to $U_t$ in the volume case, and restriction to $U_t$ of the
+following fiberwise Poisson extension in the area case. For each $1<r<\infty$,
+\begin{equation}\label{eq:2}
+ \|T\|_{r\to r}\le C_r t^{b/r}.
+\end{equation}
+For the area estimate fix the tangential coordinates $Z=(z_1,z_2,\eta)$ with $H<t/4$.
+Put $c=1/(1+B)$. The $w$ fiber is the disk with center $c$ and radius
+$R=\sqrt{c^2-cH}$, uniformly bounded below here. Use ordinary disk Poisson extension on
+this circle, separately for each $Z$. The boundary parametrization
+\[
+ (Z,\theta)\longmapsto (Z,c(Z)+R(Z)e^{i\theta})
+\]
+has surface Jacobian at least $R$. Indeed subtract the component along the circle
+tangent from each base derivative. The remaining Gram matrix on the base is the
+identity plus a positive semidefinite matrix. The part of the disk in $U_t$ lies in
+$R-Ct<|w-c|<R$ since $|w|\le 5t/4$ and $R\le c$. At each radius Poisson extension
+contracts the $L^r$ norm in angle by Jensen and unit mass. Integrating $s\,ds$ over the
+indicated radial interval costs at most $CtR$.
+
+Integration over $Z$ proves~\eqn{2} with Euclidean area. By the disk formula the
+extension reproduces every smooth holomorphic trace. Hence it maps the Hardy trace
+space, defined as the $L^2$ closure of those traces, into $A^2(U_t)$ by~\eqn{2} and
+closedness. Equivalently one can use the usual harmonic representation of Hardy traces
+on a smooth domain. The disk argument uses no global torus action.
+
+For $G=\Omega$ or $D_*$, write $A=P_G$ or $S_{\partial G}$, and $Q$ for angular
+projection on the indicated character on $U_t$. The positive compression $Q T A T^* Q$
+has image in $\mathbb{C} m$ by holomorphicity and rotation averaging on the
+\emph{interior} set. The scalar multiplying the orthogonal line projection is at least
+$\|m\|_2^2/\|g_t\|_{L^2(d\mu)}^2$, by pairing $A T^*m$ with the volume function or
+trace $g_t$. Indeed, if the scalar is $\lambda$, then
+\[
+ \lambda\|m\|_2^2=\|A T^*m\|_2^2
+ \ge |\langle m,Tg_t\rangle|^2/\|g_t\|_{L^2(d\mu)}^2
+ =\|m\|_2^4/\|g_t\|_{L^2(d\mu)}^2 .
+\]
+The norms of $m$ here are on $U_t$. The line projection has norm
+$\|m\|_p\|m\|_q/\|m\|_2^2$ by H\"older with equality on $m|m|^{q-2}$. If $A$ were $L^p$
+bounded, \eqn{2}, duality with $q=p/(p-1)$ and contractivity of $Q$ would give
+\[
+ C_p t^b\|A\|_{p\to p}
+ \ge \frac{\|m\|_{L^p(U_t)}\|m\|_{L^q(U_t)}}{\|g_t\|_{L^2(d\mu)}^2}.
+\]
+The boxes $u\asymp t^{1-2Y}$, $v\asymp t^Y$, $Y=1/4,3/8$, with small fixed factors and
+$|\eta|^2<t/16$, give $\|m\|_r^r\gtrsim t^{n+(r/2-1)Y}$. Use $Y=1/4$ for the larger
+exponent and $3/8$ for the smaller. After~\eqn{1} the lower bound on $\|A\|$ is
+\[
+ c_p t^{-|1/2-1/p|/8}/L_t .
+\]
+Thus each projection on either domain is bounded on $L^p$ exactly when $p=2$. In
+particular the argument uses no boundary rotation on $D_*$.
+
+The same argument works if the orthogonal projection is defined with any positive
+density bounded above and below relative to volume or area, and the $L^p$ estimates are
+measured in either equivalent measure. Indeed the closed analytic subspace is unchanged
+as a set. Use the new Hilbert adjoint for $T^*$, keep ordinary volume and $Q$ on $U_t$,
+and apply norm equivalence in~\eqn{1} and~\eqn{2}. There is no need for a
+rotation-invariant density on the original space.
+
+\paragraph{Restricted weak type.}
+A restricted weak $(p,p)$ estimate on indicators, together with the Hilbert bound,
+gives strong type at every strict intermediate exponent by the restricted Marcinkiewicz
+interpolation theorem~\cite{Grafakos}. This includes $p=1$. At infinity the indicator
+bound extends by layer cake to bounded functions. Thus all restricted weak and weak
+estimates in $[1,\infty]$ except at 2 fail. Even if exponents $0<p<1$ are considered,
+the same conclusion follows from interpolation of restricted estimates.
+
+Explicitly, for an intermediate $r>1$, split the dyadic levels of an input at output
+height $2^k$. Use the lower endpoint $a<r$ above the split, the higher $b>r$ below it.
+For simple functions on one level use binary expansion into indicators and allocate
+output thresholds proportional to $2^{-l/2}$ at binary digit $l$, summing a geometric
+series for either positive finite endpoint. Allocate thresholds across levels
+proportional to $2^{-\epsilon|j-k|}$, with $\epsilon$ small. Multiplying the resulting
+distribution estimates by $2^{kr}$ and summing $k$ gives
+$C\sum_j2^{jr}|\{|f|\asymp2^j\}|$ by geometric summation. For $p<1$ take $1<r<2$.
+Simple functions suffice by simultaneous approximation in $L^2$ and $L^r$.
+
+\paragraph{Sharp order for one character.}
+Put $k=n-2$, $m_N=z_2 W_1^N$ and $F=u^4+v^4+uv^2$. Integrating first in the normal
+ball, the volume moment at fixed $r>0$ is
+\[
+ \frac{\pi^{k+2}}{\prod_{i=1}^k(rN/2+i)}
+ \int_{F<1} v^{r/2}(1-F)^{rN/2+k}\,du\,dv .
+\]
+This follows by integrating successive squared moduli on a simplex. The last integral
+is comparable to
+\[
+ \int_0^{N^{-1/4}}v^{r/2}\min(N^{-1/4},N^{-1}v^{-2})\,dv.
+\]
+For the lower bound shrink the upper limits of both radial variables by fixed small
+factors. For the upper bound integrate the exponential majorant in $u$ and absorb the
+tail past $N^{-1/4}$ by $e^{-crNv^4}$. Splitting at $N^{-3/8}$ gives $N^{-1-(r/2-1)Y}$
+for $r\ne2$, with $Y=1/4$ for $r>2$ and $3/8$ for $r<2$, and $N^{-1}(1+\log N)$ at 2.
+The volume normal factor is comparable to $N^{-k}$.
+
+On the original boundary of $\Omega$ use $d\sigma=|\nabla\rho|\,\delta_0(\rho)dV$, with
+the gradient bounded above and below. The simplex integral in $W$ then has power
+$rN/2+k-1$ and prefactor comparable to $N^{1-k}$, as follows by differentiating the
+ball integral in the squared radius. The Hardy character is a line by holomorphic
+extension. Both single-character norms are therefore comparable to
+$N^{|1/2-1/p|/8}/(1+\log N)$ for fixed $1<p<\infty$, $p\ne2$. At $p=2$ the norm
+is exactly one.
+
+\section{Sobolev tests with a holomorphic normal factor}\label{sec:II}
+
+For either $G=\Omega$ or $G=D_*$ let $N_1$ denote the $\bar\partial$-Neumann operator
+on $(0,1)$-forms. Write $P=P_G$ and $C=\bar\partial^*N_1$ for the Bergman projection
+and the canonical solution operator, respectively. The adjoint $C^*$ is taken on the
+Hilbert spaces. We apply Sobolev norms to forms coefficientwise. For $s,r\ge0$ an
+estimate $W^{s,p}\to W^{s+r,p}$ requires the following inequalities. For $P$ and
+$C\bar\partial$ we also allow any nonnegative output order $s+r$, even when $r<0$.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Operator & Necessary upper bound on $r$ \\
+\midrule
+$P$ or $C\bar\partial$ on functions
+  & $-\lvert 1/2-1/p\rvert/8$ \\
+$C$ even on smooth closed data
+  & $\min_{Y,Z}\{Y/p+(1/2-1/p)Z\}$ \\
+$C^*$ & $\min_{Y,Z}\{Y/q+(1/2-1/q)Z\}$ \\
+$N_1$ even on smooth closed data & $1/4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The minima use $Y,Z\in[1/4,3/8]$. In particular $C$ cannot gain $1/8$ for $p<2$, and
+$C^*$ cannot gain it for $p>2$. For the canonical solution the bound below 2 is
+$1/8-|1/2-1/p|/8$. The $N_1$ conclusion excludes larger gains, with no assertion of
+failure at equality. \sect{VII} proves the estimates near $p=2$ for $N_1,C$, and
+Hilbert adjunction also gives the order-zero bound near $p=2$ for $C^*$. The identity
+$C\bar\partial=I-P$ on smooth functions alone does not give these operators the range
+of $P$.
+
+\subsection{Matched slice integrals}\label{sub:slices}
+
+Choose distinct $Y,Z$ strictly between $1/4$ and $3/8$. Fix nonnegative, nonzero
+$\chi\in C_c^\infty((1,2))$. For $J=Y,Z$ put
+\[
+ h=(t/(t+w))^M,\quad F_J=h z_2\chi(v/t^J),\quad
+ D_J=\bar\partial F_J=h (z_2^2/t^J)\chi'(v/t^J)d\bar z_2.
+\]
+$M$ is a sufficiently large integer depending on the fixed orders and exponents. We
+claim
+\begin{equation}\label{eq:3}
+ \|P(F_Y-F_Z)\|_2\lesssim t^{n/2+c},\qquad
+ |\langle PF_Y,F_Z\rangle|\gtrsim t^n/L_t
+\end{equation}
+for some $c>0$.
+
+The following calculation includes the error from the asymmetric slices. Put $a=2\Re
+w-|w|^2$, and first use the larger symmetric slices $\{H<a\}$. On either annulus
+integrate in $(z_1,\eta)$ with the substitution $\xi=v z_1$. The Jacobian is $v^{-2}$,
+and the remaining condition is
+\[
+ |\xi|^2+|\eta|^2+|\xi|^8/v^8+v^4<a .
+\]
+With weight $v\chi(v/t^J)$ the slice integral is at most $C a^{n-2}$, and without the
+$v$ weight the bound is $C t^{-J}a^{n-2}$. Both hold also for bounded cutoffs supported
+on these annuli. Choose $\epsilon>0$ small so that on
+\[
+ |w|\le t^{1-\epsilon},\qquad a\ge t^{1+\epsilon}
+\]
+the ratios $a^3/v^8,\ v^4/a,\ |w|^2/a$ are all $O(t^\gamma)$ for some $\gamma>0$. This
+uses the strict inequalities on $Y,Z$. Since $B$ is bounded on the larger slices, a
+common smaller symmetric slice $\{H<a-C_0|w|^2\}$ lies in $G$. The weighted integrals
+on the smaller and larger slices equal
+\[
+ c_\chi a^{n-2}(1+O(t^\gamma)),\qquad
+ c_\chi=\pi\,\operatorname{Vol}(\mathbb{B}^{n-2})\int\chi(s)\,ds/s .
+\]
+Indeed after the substitution the ball of squared radius $(1-Ct^\gamma)a$ fits. The
+lost weighted mass on each annulus is $O(t^\gamma a^{n-2})$ also for $\chi^2$.
+
+Integrating $|h|^2 a^{n-2}$ in $w$ costs $O(t^n)$ by scaling. The excluded part costs
+$O(t^{n+c'})$ for some $c'>0$. For large $|w|$ use the decaying tail, and for
+$a<t^{1+\epsilon}$ bound $a^{n-2}$ by $t^{(1+\epsilon)(n-2)}$ and integrate $|h|^2$. In
+the good region, pairing with any unit Bergman function on the common smaller slice
+selects its $z_2$ coefficient $b(w)$ by angular integration. The slice $L^2$ mass of
+that function is at least $c |b(w)|^2 a^{n-2}$ by the same annulus lower bound.
+
+Cauchy--Schwarz now bounds the difference pairing there by $O(t^{n/2+\gamma})$ and on
+lost shells by $O(t^{n/2+\gamma/2})$. This proves the first assertion. Pair $F_Y$ with
+$h z_2$, whose squared norm is $O(t^n L_t)$ by~\eqn{1} with larger exponent. The
+pairing is at least $c t^n$ just on $|w-t|<t/4$. Thus $\|PF_Y\|_2^2\gtrsim t^n/L_t$,
+and the first assertion and $\|F_Y\|_2=O(t^{n/2})$ give the second.
+
+\subsection{Derivatives and dual tests}\label{sub:dual}
+
+Put $E_J^p=(n-J)/p$. For $U_J=F_J$ use $b_J=J/2$, and for $U_J=D_J$ use $b_J=0$. For
+all fixed nonnegative $s,l$ we have
+\begin{equation}\label{eq:4}
+ \|U_J\|_{W^{s,p}}\lesssim t^{E_J^p+b_J-s},\qquad
+ \|U_J\|_{(W^{l,q})^*}\lesssim t^{E_J^p+b_J+l}.
+\end{equation}
+For integer positive orders differentiate, using at worst $t^{-1}$ per derivative and
+the unweighted slice bound just proved with $\int |h|^p a^{n-2}\,dA(w)=O(t^n)$. For the
+dual estimate cut off near $w=0$ where the other variables are small. There is a smooth
+real tangent vector field $T$ in the $w$ plane only with $Tw$ bounded away from zero,
+obtained by rotating the $w$ gradient of the defining function. Repeatedly replace
+$h_m=(t/(t+w))^m$ by $-t\, T h_{m-1}/((m-1)Tw)$ and integrate by parts.
+
+There is no boundary term, no derivative falls on the annular factor, and all
+differentiated smooth coefficients stay bounded. After $l$ steps use the same slice
+estimate with exponent $M-l$. The part away from zero is $O(t^M)$ in $L^p$. For real
+orders interpolate consecutive integer estimates by the standard complex interpolation
+and extension theorems for Bessel potential spaces on smooth bounded
+domains~\cite{Triebel}, also applied to the pairing as a functional.
+
+The disjoint supports and Kohn's identity give
+\[
+ \langle C D_Y,F_Z\rangle=\langle N_1D_Y,D_Z\rangle
+ =-\langle PF_Y,F_Z\rangle .
+\]
+Pair $P$ with $F_Y,F_Z$, $C$ with $D_Y,F_Z$, $N_1$ with $D_Y,D_Z$, and take adjoints
+for $C^*$. By~\eqn{3}--\eqn{4},
+\[
+ t^n/L_t\lesssim t^{(n-Y)/p+(n-Z)/q+b_Y+b_Z+r}.
+\]
+The exponent on the right cannot exceed $n$. Taking limits through distinct interior
+pairs gives the table. For $C\bar\partial$ the same pairing as for $P$ works. This
+argument tests genuine Sobolev estimates without assuming a converse to Kohn's
+identity.
+
+\section{The common range of the projections}\label{sec:III}
+
+\subsection{Logarithmic geometry and the character norm}\label{sub:characters}
+
+For points with all coordinates nonzero put $x_j=-\log|z_j|$ and write $P$ for the open
+logarithmic image, $\Sigma=\partial P$, $e=(1,\ldots,1)$. The logarithmic convexity
+theorem for pseudoconvex Reinhardt domains~\cite{SCV} gives convexity of $P$. Write $J$
+for the indices whose zero planes meet $G$. A plane touched by the closure meets the
+interior, since at contact the normal has zero component in that coordinate by rotation
+invariance.
+
+Each $e_j$, $j\in J$, is a recession direction of $\overline P$, by convexity and a ray
+obtained near a generic interior point on the plane. Completeness in these variables
+includes the limits at zero. Indeed the corresponding punctured interior products
+continue to zero and the exterior open side at a smooth boundary point rules out a
+missing center. Other log coordinates are bounded on both sides and all are bounded
+below.
+
+Take a rotation-invariant smooth defining function, negative on the inside, and put
+$f(x)=\rho(e^{-2x_1},\ldots,e^{-2x_n})$ in squared radii. One can average a regular
+defining function since the conormals add with positive signs. Smooth dependence on the
+squared radii up to the faces follows from the smooth even-function lemma in each
+variable (Taylor expansion with even powers, with the other variables as parameters).
+Use a smooth continuation on a compact box when taking Taylor polynomials. In the
+polynomial case take the averaged polynomial itself.
+
+Only in a physical collar do we interpret signs as membership. On $\Sigma$, $|\nabla
+f|$ has a uniform positive lower bound by compactness and the vanishing of physical
+normal components at zero radii. Fixed log derivatives are uniformly bounded on a fixed
+log neighborhood. We have uniform graph radii, interior balls and distance comparison
+there. A path from the collar core along which $|f|$ stays sufficiently small stays in
+the collar, by the positive minimum of $|f|$ on its two compact rims. These statements
+include sequences going to infinity in log coordinates.
+
+There is no boundary log segment on any stratum of fixed zero coordinates. Such a
+segment parametrizes a holomorphic strip by allowing a complex parameter, which
+contradicts finite type. In the polynomial case one can instead continue the
+exponential identity to the entire real line, on which membership in the boundary is
+relatively open by regularity and closed by continuity, contradicting boundedness. In
+particular a nonzero admissible frequency has a unique supporting point.
+
+In normalized angles the measures, up to a common constant, are
+\[
+ e^{-2e\cdot x}d\mu(x)d\theta,\qquad
+ d\mu=dx\ \text{on }P,\qquad d\mu=w(x)dS(x)\ \text{on }\Sigma .
+\]
+Here $dS$ is Euclidean area in log space. If $\nu$ is the outward unit normal to
+$\Sigma$ then the physical area factor after removal of the volume exponential is
+$w=(\sum_j e^{2x_j}\nu_j^2)^{1/2}$ by the hypersurface Jacobian. It is bounded above
+and below by the physical and log gradient bounds. Include any stated invariant density
+in $w$. Coordinate planes have zero measure in these formulas.
+
+Index monomials by $z^{a-e}$ with $a\in\mathbb{Z}^n$, $a_j\ge1$ for $j\in J$
+(admissible). In volume, negative powers at an interior coordinate plane are
+impossible. In the Hardy space, average smooth traces first. A holomorphic function of
+one character on the punctured domain is a multiple of the indicated Laurent monomial,
+by differentiating its invariant quotient in the angles. Every admissible monomial is
+smooth on the closure. Thus these are exactly the nonzero holomorphic character spaces
+for both measures, and they span by angular Fej\'er approximation.
+
+For a real vector $a$ strictly positive on $J$ let $J_\mu(a)=\int e^{-2a\cdot
+x}d\mu(x)$. For $a\ne0$ let $u_a$ minimize $a\cdot x$ on $\overline P$ and put
+\[
+ s_a(x)=a\cdot(x-u_a),\qquad V_a=|\{x\in P:s_a(x)\le1\}|.
+\]
+The sublevels are compact on the closure by the coordinate bounds. The zero frequency
+is admissible only for bounded $P$ and gives a harmless single summand. For $|a|\asymp
+L\ge1$, $b>0$ and $m\ge0$ fixed,
+\begin{equation}\label{eq:5}
+ \int (1+s_a)^m e^{-b s_a}\,d\mu\asymp L^\iota V_a,\qquad
+ \iota=\begin{cases}0 & \text{in volume},\\1 & \text{on the boundary}.\end{cases}
+\end{equation}
+Call $\{x\in P:s_a(x)\le r\}$ the $r$-cap. For volume, contract toward $u_a$
+to bound the volume of the $r$-cap by $\max(1,r)^n V_a$ and sum layers.
+For the surface lower bound apply the divergence theorem to the exponential times the
+constant outward supporting unit normal, taking the absolute value of the resulting
+flux. For the upper bound use a smooth uniformly $C^1$ bounded extension of the outward
+normal from $\Sigma$ in a uniform collar, cut off outside, and the divergence theorem
+with exponent $b/2$. Exhaustion with bounded cutoffs tending to one justifies both
+integrations, using positivity for the upper bound first. This also proves
+$J_{\partial}(a)\asymp |a|J_{\mathrm{vol}}(a)$ at large frequencies.
+
+With $q=p/(p-1)$, $\tau=1-2/p$, the exact single-character norm is
+\[
+ \frac{J_\mu(\frac p2(a-\tau e))^{1/p}J_\mu(\frac q2(a+\tau e))^{1/q}}{J_\mu(a)}.
+\]
+This is H\"older with equality by the usual power test on the monomial. The shifts are
+positive on $J$ and comparable in length to $a$ at high frequency. Thus uniformity is
+equivalent for both measures. In turn it is equivalent to the existence of
+$c<1,C<\infty$, with $c>0$, such that
+\begin{equation}\label{eq:6}
+ |\tau|\,|e\cdot(x-u_a)|\le c s_a(x)+C
+ \quad(x\in\overline P,\ a\ne0\text{ admissible integral}).
+\end{equation}
+
+For the last equivalence use volume. Write $s=s_a$, $D(x)=\tau e\cdot(x-u_a)$, and
+divide each integral of $e^{p(D-s)},e^{q(-D-s)}$ by $V_a$. The product of their
+respective roots is bounded by hypothesis and~\eqn{5}. If $m$ is the average of $D$
+over the unit cap, Jensen there and on its half contraction bounds this product below
+by a constant times $e^{m/2}$, or $e^{-m/2}$ on exchanging the sets. Thus $m$ is
+bounded and both normalized integrals are bounded separately.
+
+For $B=\pm D-s$ with corresponding exponent $r$, integrate on the midpoint set between
+$u_a+t(x-u_a)$ and the unit cap, $0\le t\le1$. Jensen gives at least $c_0 e^{rtB(x)/2}$
+after normalization. This bounds $B$ above at $t=1$. For $s(x)\ge2M$, the $M$ choices
+$t=2j/s(x)$, $1\le j\le M$, give disjoint sets in $s$. If $B(x)\ge-s(x)/(2M)$ they
+contradict the uniform integral bound for sufficiently large fixed $M$. This
+proves~\eqn{6}. Its converse follows by~\eqn{5}.
+
+\subsection{Bounded translations and long chords}\label{sub:chords}
+
+We give the details that allow a finite list of directions even for a nonanalytic
+boundary. For the polynomial case the only list needed is its actual log exponents
+augmented by $0,e_1,\ldots,e_n$. In the smooth case the following observation supplies
+a finite Taylor degree.
+
+\begin{lemma}[Small chords]\label{lem:small}
+If the log segment $x+t h$, $0\le t\le1$, is inside the closed domain in a physical
+boundary strip of width $E\ll1$, then for some fixed $\beta>0$,
+\begin{equation}\label{eq:7}
+ \max(e^{-x_j},e^{-x_j-h_j})\min(1,|h_j|)\le C E^\beta
+ \qquad (1\le j\le n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here we use Catlin's finite-type weight theorem~\cite{Catlin} for smooth pseudoconvex
+boundaries. In dimension one the only bounded connected Reinhardt domains with smooth
+boundary are disks and annuli centered at zero, so the polynomial branch suffices. On a
+sufficiently thin inner strip at scale $\delta$ there are uniformly bounded
+plurisubharmonic weights with complex Hessian at least $c\delta^{-2\beta}I$ there. One
+may use the local version. Shrinking $\beta$ and taking a finite cover suffices.
+
+For localization, we first show that the physical diameter of the real chord tends to
+zero. Take endpoint limits of the radii. On the open chord the limiting radii are
+geometric interpolations with zero in every coordinate lost at either end. Dropping a
+coordinate nonzero at one end while remaining on the boundary is impossible, since
+completeness would give every intermediate contracted point on the closure, and an
+interior one would keep the fully contracted point interior. This would give a boundary
+segment of contractions. Thus the surviving coordinates agree as a set, and their
+values agree by exclusion of a stratum segment. This qualitative argument alone
+suffices in the polynomial case.
+
+Move the entire chord a distance $O(E)$ inward in one common log direction if
+necessary. The limiting log gradient is nonzero and the physical radii are uniformly
+close, so this gives an interior strip of width $C E$. Complexify the segment by
+exponentiating $-x-th$ with the fixed translation included. On a disk about $t_0$ of
+radius $c\min(t_0,1-t_0)$ the image is still in that strip by rotation invariance. It
+stays in a common physical chart for small $E$, since in surviving coordinates
+$h_j\to0$ and the others vanish uniformly. Pulling back the bounded weight and applying
+the disk Green formula and submean inequality for the squared holomorphic derivative
+gives
+$\min(t_0,1-t_0)|h_j| e^{-x_j-t_0 h_j}\lesssim E^\beta$.
+Indeed the Laplacian controls $E^{-2\beta}$ times the squared derivative and the Green
+kernel is bounded below on the concentric half disk. Take $t_0$ at distance
+$1/(2\max(1,|h_j|))$ from the end with larger modulus. This proves~\eqn{7}.
+\end{proof}
+
+Fix $m$ with $(m+1)\beta>2$. For smooth input take the Taylor polynomial in the squared
+radii at $x$ through order $m$, expanded back into ordinary monomials. Use all possible
+log exponents $2\alpha$, $\alpha\in\mathbb{N}_0^n$, $\sum_j\alpha_j\le m$, with the
+same augmentation. In the polynomial branch use the exact polynomial throughout, with
+no small-chord power assumption. Call the resulting list $\mathcal{L}$ and the
+polynomial in log coordinates $f_x$. It agrees with $f$ and its first derivatives at
+$x$ (take $m\ge1$). For the smooth branch the Taylor error is $o(E)$ wherever the
+physical radii differ from those at $x$ by $O(E^\beta)$. The coefficients remain
+bounded on our compact physical sets.
+
+Use the forms $\alpha,\alpha-\alpha'$ from $\mathcal{L}$, and the sum form $e$. Let
+$\mathcal{B}$ be the finite collection of intersections of their kernels, including the
+whole space. For each such space take the cones of simultaneous weak signs of these
+forms in the space, and list all their primitive integer rays in a finite set
+$\mathcal{V}$. The coordinate forms make the cones pointed. All these elementary
+polyhedral assertions follow by slicing a pointed sign cone where the sum of its signed
+forms is one and taking vertices.
+
+We recall two facts on bounded sums of exponentials, including colliding exponents. A
+sum with at most $m'$ terms and real rates bounded by $K$ has every fixed derivative on
+fixed compacts controlled by its supremum on a fixed interval of positive length. It
+solves the monic constant-coefficient ODE with these roots. If its initial jet were
+uncontrolled, normalization and compactness of the companion matrices would give a
+nonzero solution vanishing on that interval. The matrix exponential gives convergence
+on compacts after extraction.
+
+Groups tending to \emph{distinct limiting rates} can be separated with the same bounds.
+Indeed the projections of the companion matrix onto the corresponding root clusters are
+given by contour integrals of its resolvent over disjoint fixed circles. Applying the
+projections to the initial jet selects the groups for distinct roots and also for
+repeated ones by grouping identical terms. Each limiting group has the form polynomial
+times exponential. Finally, diverging rates can be removed distributionally by applying
+$\prod_{\lambda\ {\mathrm{diverging}}}(1-\partial_t/\lambda)$. The transposes converge
+to the identity on test functions. We use this only when the original sums are bounded
+on compact subintervals and the retained groups converge smoothly.
+
+\begin{lemma}[Chord decomposition]\label{lem:chord}
+Suppose the chord from $x$ to $x+h$ lies in $\overline P$ and is within log distance
+$E$ of $\Sigma$ throughout. For small $E$ there is a decomposition
+\begin{equation}\label{eq:8}
+ \begin{gathered}
+ h=h_0+h_A,\quad A\in\mathcal{B},\quad h_A\in A,\quad
+ h_0=\operatorname{pr}_{A^\perp}h,\quad |h_0|\le C,\\
+ |f(b+s h_0+u)|\le C E
+ \quad (b=x,x+h,\ |s|\le1,\ u\in A,\ |u|\le1).
+ \end{gathered}
+\end{equation}
+The displacements in~\eqn{8} are within $CE$ of $\overline P$. Moreover write $h_A=\sum
+t_i d_i$, $t_i\ge0$, with rays in a common sign cone in $A$. For every $0\le t_i'\le
+t_i$ and $0\le s\le1$,
+\begin{equation}\label{eq:9}
+ x+s h_0+\sum t_i'd_i\quad\text{is within }CE\text{ of }\overline P.
+\end{equation}
+For $E$ bounded below one may take $A=\mathbb{R}^n,h_0=0$ for the \emph{distance}
+assertions at the endpoints in~\eqn{8}. We use~\eqn{9} only for small $E$.
+\end{lemma}
+\begin{proof}
+
+Here and below we can argue along arbitrary sequences with $E\to0$. Pass to a
+subsequence where every listed form on $h$ is bounded or diverges in modulus. Use the
+common kernel $A$ of the bounded forms. This gives bounded $h_0$ by fixed linear
+algebra. Components moved by $A$ disappear at both ends, and have size $O(E^\beta)$ in
+physical radii in the smooth branch by~\eqn{7}. For other components $(h_0)_j=h_j$ is
+bounded.
+
+Thus on any fixed compact in $(s,u)$ based at either end, and on the full rectangle of
+partial displacements in~\eqn{9}, the radii approach the same limiting point and in the
+smooth case are within $O(E^\beta)$ of the first endpoint. For~\eqn{9} use conformity
+of the coordinate signs on $A$ and boundedness of $h_0$. In particular we may use
+\emph{one} polynomial $f_x$ on all these sets.
+
+Let $M$ be the larger of the endpoint suprema in~\eqn{8} with $f_x$ in place of $f$. It
+tends to zero. Suppose $M/E\to\infty$, taking the larger endpoint first, with the same
+polynomial if reversing the chord. Group by restrictions $g=\alpha|_A$ to get
+\[
+ M^{-1} f_x(x+s h_0+u)=\sum_g b_g(s)e^{-g\cdot u}.
+\]
+The coefficients are bounded on $[-1,1]$ by independence of the distinct exponentials
+on the ball. Their rates in $s$ are bounded. Pass to a smooth limit on compacts, a
+nonzero sum $F(s,u)$. It is convex. Indeed, for an inward log direction $r$ with
+limiting $-\partial_r f=c>0$, the boundary in the additional coordinate $M t r$
+converges locally to $t=F(s,u)/c$ by Taylor expansion and the $o(E)$ error. The
+derivative limit is the same on every compact by the physical convergence just proved.
+The epigraph is locally the inside of an affine pullback of $\overline P$, so the
+limiting function is convex on every compact segment.
+
+After extraction decompose $h_A=\sum_{i=1}^k H_i v_i+O_A(1)$ with fixed orthonormal
+$v_i$, $H_i\to\infty$, $H_{i+1}/H_i\to0$, by successively taking a limiting direction
+and subtracting the exact orthogonal component. Every nonzero $g$ sees at least one
+such direction. Inductively suppose $F$ is invariant along the preceding directions. On
+the chord at parameter $t/H_i$, $0<t<1$, the normalized sum tends uniformly to zero.
+Remove terms with diverging rates in $t$, precisely the groups seeing an earlier
+direction.
+
+Their limiting coefficients already vanish by invariance and independence. The others
+converge to give $F(0,t v_i)=0$, hence the same for all real $t$ by analyticity. A
+finite convex function on the entire space constant on a line is invariant along that
+direction, since all supporting affine functions have zero slope there. This proves the
+induction. Only the zero group can remain. Removing the diverging groups on the
+original open segment gives zero also for that group. This includes $A=0$ with no
+removals. It contradicts the normalization and proves~\eqn{8}.
+
+Without normalization the group coefficients based at $x$ are therefore $O(E)$ for
+$0\le s\le1$, and are still $O(E)$ after multiplication by $e^{-g\cdot h_A}$ by the
+other endpoint. At every partial displacement each exponential factor is between the
+two endpoint factors by the common signs. This proves~\eqn{9} by the collar comparison.
+The estimates are uniform for \emph{some} listed choice on each chord. Otherwise a
+sequence defeating all choices with constants tending to infinity would contradict the
+subsequence proof. This argument also permits recording the particular common kernel of
+bounded forms on any extracted sequence, with constants for that sequence.
+\end{proof}
+
+\subsection{The limiting cone and the dichotomy}\label{sub:cone}
+
+We first formulate the geometric test. A supporting sequence consists of $x\in\Sigma$,
+$\lambda\to\infty$ and
+\[
+ a=-\lambda\nabla f(x),\qquad a_j\ge1\quad(j\in J).
+\]
+Here $a$ may be real. All objects in a sequence may depend on its index unless declared
+fixed. For each $B\in\mathcal{B}$ group
+\[
+ \lambda f_x(x+u)=\sum_g c_{B,g}e^{-g\cdot u}\quad(u\in B),\qquad g=\alpha|_B.
+\]
+Pass to extended real limits of the finitely many grouped coefficients. In the smooth
+Taylor branch do the same for $\lambda^\beta e^{-x_j}$. Retain $B$ if all its
+coefficients stay bounded and, in that branch, so do these last quantities for the
+coordinates moved by $B$. There is a largest retained space $A$. On it put
+\begin{equation}\label{eq:10}
+ \begin{gathered}
+ F(u)=\sum_g c_g e^{-g\cdot u},\qquad c_g=\lim c_{A,g},\qquad
+ k=-DF(0)=\lim a|_A,\\
+ C=\{d\in A:g\cdot d\ge0\text{ whenever }c_g\ne0\},\qquad K=C\cap(-C).
+ \end{gathered}
+\end{equation}
+Use only sequences satisfying the additional \emph{exact} condition $a|_K=0$ at every
+sufficiently late index.
+
+\begin{proposition}[Cone criterion]\label{prop:cone}
+The common range is $\{2\}$ if and only if some supporting sequence as above satisfies
+one of the following conditions.
+
+\begin{enumerate}
+\item $e|_K\ne0$.
+\item $e|_K=0$ and $C/K$ has an extreme ray on which $e$ is nonzero, different from
+every ray generated by the image of an $e_j\in C$, $j\in J$.
+\end{enumerate}
+\end{proposition}
+
+A quotient of dimension zero has no rays. The test involves only real normals. It
+requires linear equalities on each late normal. Convergence of those components to zero
+alone would be insufficient.
+
+\paragraph{The largest retained space.}
+On a retained space, $\lambda f(x+u)$ is bounded on each fixed compact, by the Taylor
+error or the exact formula. The displacements approach the same physical boundary point
+after extraction. In the polynomial case a surviving moved coordinate would give a
+boundary log segment by taking limits along the corresponding line through zero, which
+is impossible. Thus the displacements have boundary distance $O(1/\lambda)$. Conversely
+these bounds on a space with the required small radii imply bounded coefficients by
+independence.
+
+Sums of retained spaces have the same property. For $u+v$ take the midpoint of $x+2u$
+and $x+2v$ for the upper bound on distance to $\overline P$. For the inside distance
+use the supporting plane at $x$, since $a$ has bounded restriction to each space by
+differentiation of the polynomials at zero. The same proof handles a finite sum.
+Enlarge the sum to the common kernel of all listed forms vanishing on it. This
+preserves every exponent grouping and every identically zero coordinate. Hence this
+enlargement belongs to the list and is retained. This proves maximality. The same
+grouping argument includes a single bounded direction if its translates at all fixed
+parameters have the required estimates and radius bounds.
+
+The limit $F$ is convex by the graph argument of~\eqn{8} with scale $1/\lambda$. For
+$d\in C$, $F(td)$ stays bounded for $t\ge0$. Conversely boundedness on this half-line
+implies membership in $C$. In fact convexity bounds $F(v+td)$ above for each fixed $v$
+by using the midpoint of $2v$ and $2td$. An affine support bounds it below by
+$-O_v(1+t)$.
+
+Separating the exponentials as functions of $v$ excludes any negative $g\cdot d$ with
+nonzero coefficient. If $d\in C$ and $k(d)=0$, convexity makes $F(td)$ constant on the
+positive half-line and analyticity on the entire line. It is then invariant in that
+direction. Linear independence of the exponentials on $A$ forces every occurring $g$ to
+annihilate $d$. Consequently $k\ge0$ on $C$ and $k>0$ on $C\setminus K$.
+
+After extraction each $a_j$, $j\in J$, either is bounded or tends to infinity. The
+bounded indices are exactly those with $e_j\in C$. Indeed the forward segment of length
+one lies in $\overline P$ and has boundary distance $O(1/\lambda)$ by its supporting
+cost when $a_j$ is bounded. Apply~\eqn{7} in the Taylor case, then the bounded-rate ODE
+estimate on the interval to put $e_j$ in $A$. On the whole forward half-line the
+limiting function is nonpositive and bounded below by its affine support, so the
+exponential formula gives membership in $C$. The converse follows from $e_j\in A$. In
+particular these coordinate images are nonzero in $C/K$, with $k(e_j)\ge1$.
+
+\paragraph{Control of escaping displacements.}
+The following assertion is the main compactness step. For $y\in\overline P$ write
+$h=y-x$, $s=a\cdot h\ge0$. Suppose $T\to\infty$ and
+\[
+ \operatorname{pr}_{K^\perp}h/T\longrightarrow d,\qquad
+ s/T\longrightarrow b<\infty .
+\]
+Then
+\begin{equation}\label{eq:11}
+                         d\in C,\qquad k(d)\le b.
+\end{equation}
+There is no bound on $|\operatorname{pr}_K h|/T$. We must account for this component
+when passing to a limit of directional derivatives.
+
+Put $w=h/T$. On each fixed forward interval the chord $x+t w$ has boundary distance at
+most $C t/\lambda$ by supporting cost, for all sufficiently late indices. In particular
+$-C t\le\lambda f(x+t w)\le0$ there with a common $C$. Use the subsequence version
+of~\eqn{8} on $[0,1]$ and call its space $B$, so $w=w_0+w_B$ with $w_0$ bounded and
+$w_B\in B$. We have $B\subset A$ by~\eqn{8}, \eqn{7} if needed, and the grouped
+coefficient test. Pass to $w_0\to d_0$. The same bounded-rate argument as for~\eqn{8}
+gives a convex limit
+\[
+ H(t,u)=\lim\lambda f_x(x+t w_0+u),\qquad u\in B ,
+\]
+with convergence of all fixed derivatives on compacts by the exponential ODE. For any
+fixed positive interval of the original chord the Taylor error after scaling is $o(1)$,
+using~\eqn{7} on that interval.
+
+In the successive diverging directions of $w_B$ the induction in~\eqn{8} applies
+unchanged, since the bound $C t/H_i$ tends to zero at parameter $t/H_i$. Thus $H$ is
+independent of $u$ (every nonzero restricted group sees some diverging direction).
+Since $H(0,u)=F(u)$ on $B$, convexity on $A$ gives $B\subset K$. On the original
+parameter interval remove all groups nonzero on $B$ by transposed differential
+operators. The retained group converges to $H(t,0)$. The bounds on the chord pass to
+this limit distributionally, giving
+\[
+ -C t\le H(t,0)\le0 \quad (t>0).
+\]
+The exact condition on $K$ gives $a\cdot w_0=s/T$.
+
+There can still be coalescing rates in the bounded part $w_0$. Split the exponential
+sum at $u=0$ by distinct limits $\gamma=\alpha\cdot d_0$ of $\alpha\cdot w_0$ using the
+root-cluster projections in \subsect{chords}. Consequently
+\[
+ G(t,v)=\lim\lambda f_x(x+t w_0+v d_0)
+       =\sum_\gamma P_\gamma(t)e^{-\gamma(t+v)},\qquad G(t,0)=H(t,0).
+\]
+Indeed the extra factor $e^{-\gamma v}$ is constant on each cluster. The $P_\gamma$ are
+polynomials. Coordinates moved by $d_0$ have the small radius bound in~\eqn{7} when
+required, since either the coordinate is moved by $B$ or $w_j=(w_0)_j$ stays away from
+zero there. The physical convergence and Taylor approximation therefore hold on compact
+$(t,v)$ sets. Thus $G$ is convex, and the estimates on $G(0,v)$ put $d_0$ in $A$ by
+grouping coincident rates. No negative $\gamma$ can occur with $P_\gamma\ne0$ because
+$-Ct\le G(t,0)\le0$ for $t>0$.
+
+The zero-rate polynomial (taken as zero if absent) is at most linear with slope $\le0$.
+It follows that $F(vd_0)=G(0,v)$ is bounded forwards and $d_0\in C$. In particular the
+derivatives at the origin are $G_t=-b$ and $G_v=-k(d_0)$, by agreement of the original
+first jets. For $0<\eta<1$ compare the supporting affine function there with
+$G(t,-(1-\eta)t)$ as $t\to+\infty$. The positive-rate terms decay even with their
+polynomial factors. We obtain $-b+(1-\eta)k(d_0)\le0$. Finally
+$d=\operatorname{pr}_{K^\perp}d_0$, so~\eqn{11} follows by letting $\eta\downarrow0$.
+This argument allows for derivative loss in a confluent cluster and uses only the
+inequality in~\eqn{11}.
+
+\paragraph{Necessity of a cone obstruction.}
+If~\eqn{6} fails for some $0<|\tau|<1$, choose $|\tau|<c<1$ and take a sequence of
+integral modes and points for which $|\tau|\,|e\cdot h|-cs\to\infty$, with $x=u_a$.
+Bounded modes are excluded since $a_j\ge1$ on $J$, the other coordinates are bounded
+and each coordinate is bounded below. Thus $\lambda\asymp |a|\to\infty$. Make all the
+extractions above. Since $K$ is rational and $a$ integral, convergence of its
+restriction to zero on $K$ gives exact vanishing eventually, by testing a fixed
+integral basis of its real span.
+
+Suppose $e|_K=0$. Use $T=\max(s,|\operatorname{pr}_{K^\perp}h|)$ in~\eqn{11},
+extracting limits. Then $d$ is nonzero since otherwise $b=1$ but $cb\le|\tau||e\cdot
+d|$. Also $k(d)>0$ and $k(d)\le b<|e\cdot d|$. By conic decomposition and the triangle
+inequality the same strict inequality $k<|e|$ occurs on an extreme ray of $C/K$. It
+cannot be a coordinate image as above. This proves necessity.
+
+\paragraph{From a real obstruction to integer modes.}
+Suppose first that $e|_K\ne0$ and take the face $D=K$. Otherwise take for $D$ the
+inverse image in $C$ of the exceptional extreme ray in the second test. Choose a fixed
+integral covector $l$ nonnegative on $C$ and vanishing there precisely on $D$. For
+example sum defining inequalities active throughout the face after clearing
+denominators. The zero covector is allowed for the whole cone. On each bounded index
+$j\in J$ we have $l_j\ge1$ by the coordinate observation and the choice of face.
+
+Choose integral $a'$ with
+\[
+ a'|_A=l|_A,\qquad |a'-a|=O(1).
+\]
+Indeed round $a-l$ in $A^\perp$ in a fixed full-rank lattice there, using that its
+component in $A$ is bounded. The modes are admissible eventually, also at the unbounded
+indices. Pass to a limit $a'-a\to r$. It annihilates $K$, as do the actual differences,
+and $r|_A=l-k$.
+
+Let $y$ minimize $a'$ and put $B'=a'\cdot(x-y)\ge0$. If $B'$ is bounded on a
+subsequence, choose $v\in D$ with $e\cdot v\ne0$. For \emph{each fixed} $t>0$, $x+tv$
+has scaled defining value converging to $F(tv)$, uniformly bounded in the limiting
+variable $t\ge0$. A correction of norm $\le C/\lambda$ puts it in $\overline P$, with
+$C$ independent of $t$ once the sequence index is large enough for that $t$. Both $x$
+and this corrected point have bounded loss for $a'$ since $l(v)=0$. Applying~\eqn{6} to
+both at any nonzero tilt and then letting $t$ grow is impossible.
+
+Otherwise pass to $B'\to\infty$. With $h=y-x$, $s=a\cdot h$ we have $s+B'\le
+C|\operatorname{pr}_{K^\perp}h|$. Use $T=|\operatorname{pr}_{K^\perp}h|\to\infty$
+in~\eqn{11}, extracting limits. We get $|d|=1$ and
+\[
+ -\lim B'/T=b+r(d)\ge k(d)+r(d)=l(d)\ge0.
+\]
+Thus $B'/T\to0$ and $d\in D$. For $D=K$ this contradicts $d\perp K$. In the other case
+$|e\cdot h|/T\to |e\cdot d|>0$, again contradicting~\eqn{6} at every nonzero tilt. This
+handles the possible escape of the minimizing point under rounding. We have proved the
+dichotomy for the moment test.
+
+\paragraph{Decision procedure for regular polynomials.}
+Use the squared-radius polynomial, or its torus average, and variables
+$r_j=e^{-x_j}>0$, $\lambda>0$. The boundary condition on $r$ and the set $J$ are
+semialgebraic for a specified semialgebraic domain. For a specified connected component
+one can first isolate the component by real algebraic cell decomposition. The actual
+input must specify the domain or the selected boundary components if the equation alone
+is ambiguous. Each grouped coefficient is exactly
+\[
+ c_{B,g}=\lambda\sum_{\alpha|_B=g} c_\alpha r^\alpha ,
+ \qquad f(x)=\sum c_\alpha e^{-\alpha\cdot x}.
+\]
+Also $a_j=\lambda\sum\alpha_j c_\alpha r^\alpha$. Enumerate for each grouped
+coefficient the alternatives zero limit, finite nonzero limit, or divergent modulus.
+Compute $A,C,K$ by the finite linear operations above for each pattern (discard
+incoherent patterns without a largest space). Check the two geometric alternatives by
+rational polyhedral arithmetic. For a pattern exhibiting an obstruction, ask whether
+there exists $M\ge1$ such that for every real $R> M$ there are positive boundary radii
+and $\lambda\ge R$ with $a_j\ge1$ on $J$, $a|_K=0$, and the respective absolute
+coefficient bounds
+\[
+  |c_{B,g}|\le 1/R,\qquad 1/M\le |c_{B,g}|\le M,\qquad |c_{B,g}|\ge R.
+\]
+These are first-order real closed field sentences. Real quantifier
+elimination~\cite{BPR} decides them for algebraic input. Conversely solutions at
+increasing $R$ have a subsequence with precisely the required limits, and an actual
+test sequence supplies one common $M$. No quantifier over lattice frequencies or
+exponentials remains. The full range is the answer if every obstruction sentence fails.
+We next prove the summation needed to make this a test for the operators.
+
+\subsection{An angular estimate for both projections}\label{sub:bands}
+
+Assume~\eqn{6}, including the automatic case $p=2$. Conjugate by the isometry $h\mapsto
+e^{-2 e\cdot x/p}e^{i e\cdot\theta}h$ to $d\mu\,d\theta$. The mode kernel is
+\[
+ e^{i a\cdot(\theta-\phi)}
+ \frac{e^{-a\cdot(x+y)+\tau e\cdot(x-y)}}{J_\mu(a)} .
+\]
+Take smooth real dyadic cutoffs in $|a|/L$, $L=1,2,4,\ldots$, supported between $1/2$
+and $2$, forming a partition on nonzero lattice frequencies. Work with one finite band.
+All subsequent constants are independent of $x,L$. For $x\in\overline P$, put
+\[
+ D_x(t)=\{h:|h|\le1,\ \operatorname{dist}(x\pm h,\overline P)\le t\},
+ \qquad D=D_x(1/L).
+\]
+This is a symmetric convex body containing the ball of radius $1/L$. For $m\ge1$,
+$D_x(mt)\subset mD_x(t)$ by convexity. Write $D^\circ$ for its polar and $\|\cdot\|_D$
+for its gauge.
+
+Fix the \emph{output} $x$. Group new frequencies in the nested sets
+$\mathcal{F}_R=\{a\text{ admissible in the band}:s_a(x)\le R\}$ for dyadic $R\ge1$,
+starting with all of $\mathcal{F}_1$. Every member belongs to $C R D^\circ$ by the
+supporting inequality at $x\pm h$, $h\in D$. For each $a\in\mathcal{F}_R$ and
+$z\in\overline P$ with $s_a(z)\le1$, the chord from $x$ to $z$ has boundary distance
+$\lesssim R/L$ by the supporting plane. Record a space $A$ from~\eqn{8} and the
+decomposition $z-x=h_0+h_A$. Keep all earlier records. Then
+\[
+ h_0\in C R D,\qquad A\cap\{|u|\le1\}\subset C R D
+\]
+by~\eqn{8}, bounded displacements and convex contraction. For large $R/L$ use
+$A=\mathbb{R}^n$ as explained there. Let $S_R$ be the orthogonal complement of the sum
+of the recorded spaces. These spaces belong to a fixed finite rational list. Projecting
+$D^\circ$ onto $S_R^\perp$ gives a set of radius $O(R)$ by the preceding inclusions and
+finite linear algebra. Moreover
+\begin{equation*}
+ |v\cdot(y-u_a)|\le C R(1+s_a(y))
+ \quad(v\in S_R\cap D^\circ,\ a\in\mathcal{F}_R,\ y\in\overline P).
+ \tag{12a}\label{eq:12a}
+\end{equation*}
+Indeed on the unit cap one pairs only against $h_0$ and subtracts the value at $u_a$.
+Contract toward $u_a$ for the general bound.
+
+Choose a centered ellipsoid $E_0\subset D^\circ\subset C_n E_0$ by John's ellipsoid
+theorem~\cite{Ball}. Use \emph{full-dimensional} bumps of radius $\gamma/R$ in this
+ellipsoid norm, with small fixed $\gamma$. At each level take a maximal separated
+family among the new members at this separation. There are $O((1+R)^{2n})$ centers by
+packing in $CR E_0$. Take a smooth cutoff at each center $a$, one on this ball and zero
+outside twice the ball.
+
+Order centers by level, breaking ties arbitrarily, and multiply each cutoff by one
+minus each earlier cutoff. This gives a partition on the admissible frequencies of the
+band. The number of earlier centers and all fixed-order derivatives of the ordered
+weights in the current rescaled coordinates are polynomially bounded in $R$, since
+previous radii are larger or equal. The band cutoff also has bounded derivatives
+because $D^\circ\subset L\mathbb{B}$.
+
+The doubled bump meets the lattice only in $a+S_R$. In fact its transverse projection
+has radius $O(\gamma)$ and the nonzero projections of lattice differences have a common
+positive lower bound by the finite rational list. On this translate use the real
+variable $\xi$ and center the denominator as
+\[
+ D_a(\xi)=\int e^{-2\xi\cdot(y-u_a)}d\mu(y).
+\]
+On a slightly larger patch~\eqn{12a} bounds $|(\xi-a)\cdot(y-u_a)|$ by
+$C\gamma(1+s_a(y))$. Thus $D_a(\xi)\asymp L^\iota V_a$ with fixed scaled derivatives
+$O(L^\iota V_a)$ by~\eqn{5}, also giving reciprocal derivative bounds. All lattice
+points there are admissible, since the same perturbation bound on the recession rays
+gives $\xi_j\ge(1-C\gamma)a_j>0$ for $j\in J$.
+
+Extend the quotient of the centered numerator by this denominator off the translate by
+\emph{orthogonal projection in the ellipsoid metric} onto the translate before
+multiplying by the full cutoffs. This is a contraction in the scaled coordinates and
+preserves the required lattice values. By~\eqn{6}, \eqn{12a}, and $C\gamma$
+sufficiently small compared with $1-c$, derivatives of the resulting symbol through any
+fixed order $N$ are bounded by
+\begin{equation*}
+ C_N R^{B_N}(L^\iota V_a)^{-1}e^{-b(s_a(x)+s_a(y))},\qquad b>0.
+ \tag{12b}\label{eq:12b}
+\end{equation*}
+Polynomial factors in the losses are absorbed in the exponent. This construction
+depends on $x,L$, never on $y$ in the choice of centers or weights.
+
+For clarity, a symbol on $a+2(\gamma/R)E_0$ with scaled derivatives bounded by $A_N$
+has angular Fourier series bounded in absolute value by
+\begin{equation*}
+ \frac{C_N A_N R^{B_N'}}{|D|}
+       \sum_{m\in\mathbb{Z}^n}(1+\|\theta-\phi+2\pi m\|_D)^{-N}.
+ \tag{12c}\label{eq:12c}
+\end{equation*}
+Take the inverse Fourier transform in rescaled Euclidean coordinates and integrate by
+parts $N$ times, then periodize to obtain the prescribed lattice coefficients. The
+determinant is $O(1/|D|)$ and the decay norm is comparable to $(\gamma/R)\|\cdot\|_D$,
+which accounts for the polynomial. For $N>n$ the normalized sum has bounded angular
+integral by unfolding. This proves the desired band estimate, with $A_N$ given
+by~\eqn{12b}.
+
+\paragraph{Volume summation.}
+Set $\delta(x)=\min(1,\operatorname{dist}(x,\Sigma))$ in $P$. For $0<\epsilon<1$,
+\[
+ \int_P e^{-b s_a(y)}\delta(y)^{-\epsilon}dy\lesssim L^\epsilon V_a .
+\]
+The unit cap contains a ball of radius $c/L$ by uniform interior geometry at $u_a$.
+Contract an $m$-cap, $m\ge1$, by a fraction $r$ of the way toward the center of that
+ball. The image has boundary distance at least $cr/L$ and relative volume $(1-r)^n$.
+Integration of this layer estimate and summation of exponential layers give the
+formula. By~\eqn{12b}--\eqn{12c}, packing, $s_a(x)\ge |a|\delta(x)$ and $s_a(x)>R/2$
+for new members when $R>1$, the weighted absolute row integral in a band is bounded by
+$C_\epsilon L^\epsilon e^{-b' L\delta(x)}$.
+Dyadic summation gives $O(\delta(x)^{-\epsilon})$. Transposition replaces $\tau$ by
+$-\tau$. Schur's test with weight $\delta^{-\alpha}$, $\alpha\max(p,q)<1$, proves
+boundedness even of the absolute volume kernel. The ungrouped kernel at interior pairs
+converges absolutely, since integration on interior balls displaced slightly in
+direction $-a$ from each point bounds $J_{\mathrm{vol}}(a)$ below by the geometric mean
+of the two resulting exponential lower bounds. Thus the band estimates apply to the
+ordinary kernel.
+
+\subsection{Summation on the boundary}\label{sub:boundary}
+
+For the boundary take $\iota=1$. Write $T_L$ for the conjugated band and $T_L^+$ for
+the operator with the absolute value of its \emph{whole band kernel}. We prove
+\begin{equation*}
+ \sup_L\|T_L^+1\|_\infty<\infty,\qquad
+ \Big\|\sup_L T_L^+|h|\Big\|_r\le C_r\|h\|_r,\quad 1<r<\infty .
+ \tag{12d}\label{eq:12d}
+\end{equation*}
+The first estimate follows at once from~\eqn{5}, \eqn{12b}--\eqn{12c} and packing. We
+take the maximum over a countable set of bands. The estimates below hold pointwise with
+majorants independent of all choices of decompositions at the output point. The angular
+cancellation takes place inside a frequency patch. For radial integration, a long cap
+will be dominated by averages along a finite number of fixed directions followed by a
+local average.
+
+\subsubsection*{Local averages}
+
+Use a fixed coordinate projection $\pi$ deleting coordinate $j$ and fix one sign of the
+normal component $\nu_j$. On the part of $\Sigma$ where that signed component is at
+least $c_0>0$, projection is one-to-one by convexity, with comparable surface and
+projected volume. We use a slightly larger part with lower bound $c_0/2$ for the input
+of a graph chart. The finitely many choices cover $\Sigma$ for sufficiently small fixed
+$c_0$.
+
+For $x$ in the smaller part, $t$ sufficiently small and a fixed constant $C_0\ge1$, use
+the centered sets in $\mathbb{R}^{n-1}\times\mathbb{R}^n$
+\begin{equation*}
+ (\pi x,\theta)+ \big(C_0\pi D_x(t)\times \ell D_x(t)\big),\qquad \ell\ge1.
+ \tag{12e}\label{eq:12e}
+\end{equation*}
+The supremum of averages over $t$ is of weak type $(1,1)$ and strong type $(r,r)$ for
+$r>1$, uniformly in fixed $\ell$ on this Euclidean space, with output restricted to the
+indicated graph centers.
+
+Here are the covering details. If $h\in D_x(t)$ then the whole segment $x+[-1,1]h$ lies
+within $t$ of the closed domain and within $O(t)$ of the boundary by the support at
+$x$. For any fixed $C_1$,
+\begin{equation*}
+             |f(x+s h)|\lesssim_{C_1}t\qquad (|s|\le C_1).
+ \tag{12f}\label{eq:12f}
+\end{equation*}
+For the smooth case translate the segment inward by $O(t)$ to invoke~\eqn{7}. Such a
+translation exists uniformly. Indeed the limiting points on the segment are on the
+boundary, and since $|h|\le1$ a surviving coordinate with changing limiting value would
+give a stratum segment. Hence the limiting log gradient is common to the segment. The
+translated segment lies in an inner strip of width $O(t)$. Undoing the translation
+gives the same physical displacement bound. Taylor approximation and the bounded-rate
+ODE estimate on $[-1,1]$ prove~\eqn{12f}, using the exact polynomial in the polynomial
+case. The displacements approach the same physical point even for $|s|\le C_1$.
+
+For $u\in\pi x+C_0\pi D_x(t)$, lift a displacement in $C_0 D_x(t)$ and correct the
+deleted coordinate by $O_{C_0}(t)$ using~\eqn{12f} and transversality. This gives a
+boundary point $z$ on the chosen side with $\pi z=u$ and $z-x\in C_2 D_x(t)$. Then
+$D_z(t)\asymp D_x(t)$ in the sense of mutual containment up to fixed dilations. For
+$v\in D_x(t)$ use~\eqn{12f} for $(z-x)\pm v\in (C_2+1)D_x(t)$ to get distance $O(t)$
+from $\overline P$ at $z\pm v$. Contract toward $z$. For the reverse, first $x-z\in C_3
+D_z(t)$ by the same argument at $x,2z-x$ using~\eqn{12f} at $x$, then interchange the
+centers. This proves the comparability. Also
+\[
+                  |\pi D_x(t)|\asymp |D_x(t)|/t.
+\]
+The normal support bounds each deleted fiber length by $2t/c_0$. The opposite estimate
+follows by convexity using the ball of radius $t$ in $D_x(t)$ over the half projection.
+
+If two sets~\eqn{12e} intersect, lift a common projected radial point. The lift is
+unique on the chosen side. Comparing at this point and using nesting in $t$ puts the
+smaller-scale set inside a fixed concentric enlargement of the larger one, in both
+factors. The enlargement has a bounded volume ratio independent of $\ell$. Greedy
+selection on finite families, followed by compact approximation of level sets, proves
+the weak bound.
+
+The strong bound follows by interpolation with the infinity contraction. Equivalently
+one may first restrict to dyadic $t$, which suffices up to a fixed dilation by
+$D_x(2t)\subset2D_x(t)$. For periodic angular inputs and one fundamental cube of
+outputs, extend the input periodically to its $O(\ell)$ neighborhood and by zero beyond
+it. This costs at most $C(1+\ell)^{n/r}$ in the strong norm. The lifted averages count
+angular copies with multiplicity, as needed for~\eqn{12c}.
+
+\subsubsection*{Long caps}
+
+For a fixed center $a$ in~\eqn{12b}, partition the surface integration into
+$s_a(y)\le1$ and $U/2<s_a(y)\le U$ for dyadic $U>1$. Put $M=\max(R,U)$ and $t=M/L$. We
+first suppose $t$ sufficiently small. Every $y\in\Sigma$ with $s_a(y)\le U$ has a chord
+from $x$ of boundary distance $\lesssim t$. All such points lie in the larger chart on
+the same side as $x$ for small $t$, by the common physical limit of small chords.
+Writing $D_t=D_x(t)$, there are nonnegative lengths $T_d$, $d\in\mathcal{V}$, for which
+\begin{equation*}
+ y-x\in C_0 D_t+\sum_{d\in\mathcal{V}}[-T_d,T_d]d=:Z,\qquad
+             |Z|\le C M^B V_a.
+ \tag{12g}\label{eq:12g}
+\end{equation*}
+The fixed $C_0$ is independent of $M$. To see this, decompose the displacements
+by~\eqn{8}--\eqn{9}. The bounded parts lie in $C_0D_t$ by the two-sided estimates and
+contraction. Choose $T_d$ as the supremum of the coefficient of $d$ over one such
+decomposition for each point. They are finite since the cap is compact, the sign cones
+are pointed and the coordinates have conforming signs.
+
+For any partial displacement in~\eqn{9}, the complementary displacement also occurs
+there. Both have supporting loss at least $-CM$ after adding $x$, so both have loss at
+most $CM$ since the sum of the two losses is $s_a(x)+s_a(y)$. Consequently $x+T_d d$ is
+within $Ct$ of the closed $CM$-cap, by taking limits and correcting by $O(t)$. The same
+holds for $x+D_t$ by its definition and the support at cap height $s_a(x)$.
+
+For the volume assertion let $Q$ be the closed enlarged $CM$-cap, increasing the fixed
+constant so it contains a ball of radius $c t$ tangent or close to $u_a$. Then $Q-Q$
+contains a ball of radius $ct$, so all the preceding displacements and their negatives
+lie in a fixed multiple of $Q-Q$. There are finitely many summands. Thus $|Z|\lesssim
+|Q-Q|\lesssim |Q|\lesssim M^n V_a$, by the convex difference-body bound (also immediate
+from an inscribed John ellipsoid). As $Z$ contains a ball of radius $t$, convexity
+gives $|\pi Z|\lesssim |Z|/t\lesssim M^B L V_a$.
+
+Split the periodized decay in~\eqn{12c} into angular sets $\ell D$ with weights
+$C_N\ell^{-N}$, $\ell=1,2,4,\ldots$, unfolding periodic inputs. Replace $D$ there by
+$D_t$, at a volume cost at most $M^n$. Using~\eqn{12g}, surface Jacobian comparison and
+the bound on $|\pi Z|$, the integral over each such piece in~\eqn{12b}--\eqn{12c} is
+bounded by
+\[
+ C_N M^{B_N} e^{-b'M}\ell^{n-N}
+ \frac{1}{|\pi Z|\,|\ell D_t|}
+ \int_{(\pi x,\theta)+(\pi Z\times\ell D_t)} |h|.
+\]
+At $M=1$ increase the constant. The function being averaged is pulled back to this
+graph and extended by zero outside the larger chart.
+
+An average over $\pi Z$ is dominated by a fixed multiple of convolution of the averages
+on $2C_0\pi D_x(t)$ and on the doubled projected segments, omitting zero segments.
+Indeed the pushforward of product uniform probability by addition has a density,
+symmetric and maximized at zero by convexity of the fibers and
+Brunn--Minkowski~\cite{Ball}. Its value at zero is at least $1/|\pi Z|$. In the doubled
+product, translating the original central fiber by a preimage of any point of $\pi Z$
+gives a fiber of at least that original volume.
+
+Normalizing costs a fixed power of two depending only on the number of factors and
+dimensions. This proves the domination, including linearly dependent directions. Each
+segment average is bounded by the one-dimensional centered Hardy--Littlewood maximal
+operator along the fixed direction $\pi d$. Apply all these finitely many operators to
+the input before the local average~\eqn{12e}, with $C_0$ doubled.
+
+They are bounded on every $L^r$, $r>1$, by Fubini. For each fixed output point the
+lengths are chosen before integration. Positivity allows each averaging operator in the
+convolution to be replaced successively by its directional maximal operator, starting
+with the innermost one. The resulting bound is independent of the selected lengths, the
+center and the band. Packing and the sums over $R,U,\ell$ converge by exponential decay
+and $N>2n+2$.
+
+For $M/L$ bounded below there is a simpler estimate. All coordinates of $x,y$ have
+magnitude $O(M+L+1)$ by $s_a\le M$, $a_j\ge1$ on $J$, the other coordinate bounds and
+comparison to a fixed interior point for $a\cdot u_a$. The surface measure of this log
+box is polynomially bounded by the coordinate graphs. Also $|D|\gtrsim L^{-n}$,
+$V_a\gtrsim L^{-n}$, and the periodized decay is bounded before division by $|D|$ since
+$D$ lies in the unit ball. The kernels of these pieces are bounded by a polynomial in
+$M$ times $e^{-b'M}$ on that box. Summing even over all dyadic $L\lesssim M$ and all
+centers gives a bounded operator on every $L^r$, by the box volume bound. This
+completes~\eqn{12d}.
+
+\subsubsection*{Recombination}
+
+The adjoint of a band is the corresponding band with the opposite tilt, hence satisfies
+the same absolute maximal estimate. For $p>2$ and finitely many inputs, Jensen or
+Cauchy--Schwarz gives
+\[
+ |T_L h_L|^2\le C T_L^+|h_L|^2.
+\]
+Test the sum against a positive unit vector in $L^{(p/2)'}$, transfer the absolute
+bands to it, and use~\eqn{12d} for their supremum. Thus
+\[
+ \left\|\Big(\sum_L |T_Lh_L|^2\Big)^{1/2}\right\|_p
+ \lesssim \left\|\Big(\sum_L |h_L|^2\Big)^{1/2}\right\|_p .
+\]
+Apply the ordinary smooth annular Littlewood--Paley inequalities on the angular torus
+at each radial point~\cite{Grafakos,Stein}. The outputs are annular, and the inputs can
+first be cut off to slightly larger annuli by smooth multipliers equal to one on the
+band. The two square-function estimates give the $L^p$ bound for the sum. Duality
+treats $p<2$ and orthogonality treats $2$. Finite angular sums are dense by Fej\'er
+approximation, simultaneously in the original Hilbert and $L^p$ norms on their
+intersection. The resulting projection is the stated Szeg\H{o} projection. No absolute
+Szeg\H{o} kernel estimate after summing the bands is used.
+
+This proves Proposition~\ref{prop:cone} and the $L^p$ assertion of
+Theorem~\ref{thm:range}. In particular, boundedness at a single $p\ne2$ implies
+boundedness throughout $(1,\infty)$. Restricted weak type fails in the other case by
+the interpolation argument of \sect{I}.
+
+\subsection{A linear test for positive monomial sums}\label{sub:positive}
+
+\begin{proposition}[Positive monomial sums]\label{prop:cut}
+Consider a bounded complete domain
+\[
+             \sum_{\alpha\in\mathcal{R}} c_\alpha |z^\alpha|^2<1,
+       \qquad \alpha\in\mathbb{N}_0^n\setminus\{0\},\quad c_\alpha>0
+\]
+with a finite set of rows $\mathcal{R}$. The common range is $\{2\}$ exactly when
+some $w\ge0$ with $\min w_j=0$ and $\alpha\cdot w\ne1$ for every row has the following
+property. The rows
+\[
+                     U=\{\alpha:\alpha\cdot w<1\}
+\]
+cover every coordinate (each column has a positive entry) and $e$ is \emph{outside
+their real row span}.
+\end{proposition}
+
+The criterion requires only finitely many strict linear feasibility and rank tests.
+Pure powers occur for every coordinate by boundedness. Smoothness and pseudoconvexity
+follow as in \sect{I}.
+
+\begin{proof}
+For necessity take a sequence giving one of the two obstructions of \subsect{cone}.
+Partition rows into $T,E,Z$ according as $\mu_\alpha=\lambda c_\alpha e^{-2\alpha\cdot
+x}$ tends to infinity, to a finite strictly positive number, or to zero. Positivity
+gives
+\[
+ A=\ker T,\quad C=\{d\in A:E d\ge0\},\qquad K=\ker(T\cup E).
+\]
+Indeed a nonconstant group on any retained space contains only bounded terms. On $\ker
+T$ the constant group is bounded as well by the boundary equation. The rows of $T\cup
+E$ cover all coordinates since $a=2\sum\mu_\alpha\alpha\ge e$. In the first obstruction
+take $d\in K$ with nonzero sum. In the second take a representative $d\in C$ of the
+exceptional ray. Keep $T$ and just the rows of $E$ annihilating $d$. The kept rows
+still cover. Otherwise an uncovered $e_j$ belongs to $C$ and annihilates all the
+inequalities active at $d$, hence is in the face $K+\mathbb{R}_+ d$. It cannot belong
+to $K$ by the original coverage. Its image would generate the exceptional ray, a
+contradiction. The kept rows annihilate $d$, so cannot span $e$.
+
+To realize exactly these rows, pass to bounded or diverging log coordinates, and in
+$2x$ replace the bounded components by zero. There is at least one bounded component by
+the boundary equation. Its pure row is in $T$ and $d$ vanishes there, as at every
+bounded component. Add $t_\lambda d$ to the modified vector, with $t_\lambda\to\infty$
+slower than every diverging coordinate and every diverging positive gap $2\alpha\cdot
+x-\log\lambda$ on $Z$. Divide by $\log\lambda+C_1$ for a fixed constant larger than all
+bounded upper errors on the kept $E$ rows. The result is a valid $w$, since the removed
+$E$ rows have strictly positive pairing with $d$.
+
+Conversely fix a passing $w$ and choose a real $d$ annihilating $U$ with $e\cdot
+d\ne0$. At
+$x=(w\log N)/2+c_N e$ choose $c_N$ to solve the boundary equation. Monotonicity, a pure
+row at a zero component of $w$ and nonnegativity of $w$ give $c_N=O(1)$. Now
+$\mu_\alpha=N c_\alpha e^{-2\alpha\cdot x}$ diverges on $U$ and tends to zero
+elsewhere. Round the former numbers to integers $m_\alpha$ and set the latter
+$m_\alpha=0$. The integer vector $a=2\sum m_\alpha\alpha$ is admissible and $a\cdot
+d=0$. It has bounded loss at $x$. In fact for $x+h\in\overline P$,
+\[
+ a\cdot h\ \ge\ \sum_\alpha
+   [2m_\alpha \alpha\cdot h+\mu_\alpha(e^{-2\alpha\cdot h}-1)]\ge-O(1).
+\]
+The scalar minimum for $m>0$ is $m-\mu-m\log(m/\mu)$, bounded below by rounding and
+Taylor expansion, and for $m=0$ use $-\mu$. Choose a small fixed $\epsilon>0$ such that
+the omitted rows still have $\alpha\cdot(w+2\epsilon d)>1$. The point $x+\epsilon(\log
+N)d+e/N$ is inside for large $N$, since the omitted terms are $o(1/N)$ and the inward
+correction loses at least a fixed multiple of $1/N$ from the sum. It also has bounded
+loss since $|a|=O(N)$. The pair violates~\eqn{6} for every nonzero tilt.
+\end{proof}
+
+For instance, the type-eight example has the cut $w=(3/10,3/10,0,\ldots,0)$, keeping
+the mixed row and the normal powers. In the type-six example of \sect{VI} one can use
+$w=(2/5,2/5,2/5,0,\ldots,0)$, keeping the two mixed rows and the normal powers. For one
+mixed row $(A,B)$ and pure degrees $M,H$ in the first two coordinates with only pure
+powers elsewhere, failure requires omission of both corresponding pure rows and
+retention of the mixed one. With at least one further coordinate the exact conditions
+are $A/M+B/H<1$ and $A\ne B$.
+
+\subsection{Equal supports and different ranges}\label{sub:signed}
+
+In $\mathbb{C}^3$ put $b=|w_1|^2$ and consider
+\[
+ \rho_\pm=u^4+v^4+uv^2+b-1+\epsilon(u+v)(1\pm b)^2,
+ \qquad 0<\epsilon<1/32 .
+\]
+These have identical supports. Their negative sets are bounded by $u,v,b<1$ and
+complete, since the $b$ derivative for the minus sign is at least $1-4\epsilon$ on this
+cube and the other derivatives are nonnegative. The radial derivative is positive on
+the boundary. For the minus sign the extra term contributes $\epsilon(1-b)^2 I_2$ in
+the $z$ block, mixed column of length $2\epsilon |1-b|\sqrt{b(u+v)}$, and $w_1$ entry
+$\epsilon(u+v)(4b-2)$. For $b\ne1$, eliminate the tangential block $\epsilon(1-b)^2
+I_2$ in the Levi matrix of $b+\epsilon(u+v)(1-b)^2$. The squared norm of the mixed
+column divided by the tangential diagonal is $4\epsilon b(u+v)$. The normal Schur
+complement is therefore
+\[
+ 1+\epsilon(u+v)(4b-2)-4\epsilon b(u+v)
+ =1-2\epsilon(u+v)>0.
+\]
+At $b=1$ the mixed column and tangential block vanish, and the normal entry
+is $1+2\epsilon(u+v)>0$. The base pure and mixed squares are plurisubharmonic. The plus
+sign is strongly pseudoconvex by its linear squares. The plus domain has full range by
+Theorem~\ref{thm:type}. For the minus sign set $w=1-w_1$. Its extra term is nonnegative
+and $O(|w|^2)$ near zero. The inner sets of \sect{I} fit for small $t$ and $H\le2|w|$
+on the domain. The same volume peak estimate and interior compression give
+$I(G)=\{2\}$. By Theorem~\ref{thm:range} its Szeg\H{o} range is the same. Both are
+complete Hartogs domains over Reinhardt bases by strict monotonicity in $b$. Thus the
+coefficients in the finite test cannot simply be discarded.
+
+One can see the second cone obstruction directly for the minus sign. Take
+$u=t^2,v=t,b=1-\delta$ with $\delta=2t^4+t^8+\epsilon(t+t^2)\delta^2$ on the small
+branch, and $\lambda=t^{-4}$. Then $\delta\sim2t^4$. The first two components of $a$
+tend respectively to $2$ and $12$, and the third diverges. The largest retained space
+is the plane of the first two coordinates, since the perturbation contributes $o(1)$
+there after grouping and no direction with nonzero third component has bounded first
+derivative. On that plane the limit is
+\[
+        F(h_1,h_2)=e^{-8h_2}+e^{-2h_1-4h_2}-2.
+\]
+Consequently $K=0$ and $C$ has the noncoordinate ray $(-2,1)$ of nonzero sum. The
+functional $(1,2)$ exposes it. This illustrates the role of a ray even when the initial
+limiting cone contains no line.
+
+\subsection{A moment criterion for arbitrary Hartogs radii}\label{sub:hartogs}
+
+We now give a variational test that also applies without rotational symmetry in the
+base. Suppose
+\[
+ G=\{(z,w):z\in B,\ \|w\|<R(z)\},\quad w\in\mathbb{C}^k
+\]
+is bounded, $R>0$, with open total space. Put $W_j(z)=R(z)^{2j+2k}$. Use the weighted
+\emph{holomorphic spaces} on $B$, without any bounded-projection hypothesis. For a
+finite family $h_\alpha\in A^2(B,W_{|\alpha|})$ define
+\[
+ \begin{aligned}
+ M_s(h)^s&=\int_B R^{2k}\int_{\mathbb{B}^k}
+       \left|\sum_\alpha h_\alpha(z)R^{|\alpha|}\xi^\alpha\right|^s
+             dV(\xi)\,dV(z),\\
+ {[h,g]}&=\sum_\alpha \frac{\pi^k\alpha!}{(k+|\alpha|)!}
+          \int_B h_\alpha\bar g_\alpha W_{|\alpha|}\,dV(z).
+ \end{aligned}
+\]
+For each $p$ set $r=\max(p,q)$, $s=r/(r-1)$. Then $p\in I(G)$ exactly when for every
+finite $g$ as above one has the uniform inequality
+\begin{equation}\label{eq:12}
+ M_s(g)\le C\sup\{|[h,g]|: h\text{ a finite family as above},\
+                                     M_r(h)\le1\}.
+\end{equation}
+Indeed fiber Taylor expansion, angular orthogonality and radial integration give the
+Hilbert sum and bracket. Fej\'er means for scalar fiber rotation approximate the
+identity in all finite $L^a$ norms and contract them. If $P_G$ is bounded at $r$,
+testing a finite $g$ against arbitrary unit $L^r$ inputs and projecting them
+gives~\eqn{12} by Fej\'er approximation.
+
+For sufficiency the direction of duality requires care. Inequality~\eqn{12} by itself
+controls the norm on the $s$ side through pairings, and does not directly give
+representations for arbitrary input. For $f\in L^r$, define on the subspace of
+$(A^r)^*$ represented by finite $g$ the functional given by pairing with $f$.
+By~\eqn{12} its norm is at most $C\|f\|_r$ (use the conjugate-dual convention). Extend
+by Hahn--Banach and use reflexivity of the closed subspace $A^r\subset L^r$. This
+produces $H\in A^r$ with the same pairings against every finite $g$, hence $H=P_G f$ by
+Hilbert density of \emph{all} finite $g$. By self-adjointness this also proves the
+estimate at $s$.
+
+When $R$ is rotation invariant and $B$ Reinhardt, it suffices in~\eqn{12} to test
+finite Laurent polynomials in the base too, by joint Fej\'er means, retaining precisely
+the individually $L^2$ modes for $g$ and $L^r$ modes for $h$. This reduces the
+criterion to integrals of finite sums with the given radius and scalar coefficients, or
+equivalently their countable rational approximations. For general radii~\eqn{12} is a
+variational criterion, with no claim that arbitrary radii have a finite Newton
+description or that finite nontrivial endpoints must be excluded.
+
+\section{Maximum type four in three dimensions}\label{sec:IV}
+
+\begin{theorem}\label{thm:four}
+On a bounded $C^\infty$ pseudoconvex domain $G\subset\mathbb{C}^3$ of D'Angelo 1-type
+at most four everywhere, the absolute Bergman kernel operator is bounded on $L^p$ for
+every $1<p<\infty$.
+\end{theorem}
+
+We include the details of the uniformity argument. It is important here that there are
+just two complex tangential variables. All rescalings will be holomorphic with constant
+nonzero Jacobian determinant. The following are the classical analytic inputs used
+below, in local form.
+
+\begin{itemize}
+\item The Morrey--Kohn--H\"ormander basic identity for $(0,1)$-forms and its weighted
+version~\cite{FK,Straube}, the $L^2$ existence theorem on bounded pseudoconvex
+domains~\cite{Hormander}, and Kohn's subelliptic multiplier rules~\cite{Kohn}. In the
+rules, tangential Levi rows are vector multipliers, the determinant of two tangential
+vector multipliers is a scalar multiplier, and the complex gradient of a scalar
+multiplier is a vector multiplier. The normal row is always available. The rules give a
+positive order depending only on the finite number of operations. We use the estimates
+with smooth bounded coefficients on relatively compact coordinate patches.
+\item The local subelliptic regularity theorem for the $\bar\partial$-Neumann problem
+of Folland and Kohn~\cite{FK}, in the localized form of the subelliptic
+estimates~\cite{Straube}. Given a subelliptic estimate of fixed positive order on a
+smooth patch, on separated smaller patches a solution of $\square u=0$ with the two
+homogeneous Neumann boundary conditions has every fixed local Sobolev norm bounded by
+its $L^2$ norm on the larger patch. Here homogeneous refers to membership in the
+operator domain. Interior estimates apply off the boundary.
+\end{itemize}
+
+We use the quantitative forms of these estimates. The constants for fixed orders are
+controlled by the input estimate constants, lower bounds on chart transversality,
+cutoff separation and upper bounds on finitely many smooth seminorms. In particular for
+the multiplier rules one can take a common lower order after each operation, e.g. halve
+the input order for the gradient rule. The Levi row estimate starts from the boundary
+Levi term, the normal trace condition and the half-order trace estimate.
+
+Taking determinants uses smooth linear combinations and the normal row. All inversions
+below divide only by uniformly nonzero functions. For local regularity one iterates the
+localized subelliptic estimate with tangential Sobolev multipliers on nested cutoffs
+and recovers normal derivatives by the noncharacteristic equation. These uses require
+no assertion of uniformity of Catlin's theorem under arbitrary finite-type
+perturbations.
+
+For clarity, all local estimates on forms are for the Euclidean metric \emph{in the
+indicated coordinates}. Denote $\|\bar\partial u\|^2+\|\bar\partial^*u\|^2+\|u\|^2$ by
+$Q(u)$. We first establish a uniform estimate on the local models that will occur.
+
+\subsection{Geometry of the tangent polynomials}\label{sub:tangent}
+
+At a zero-Levi point translate and rotate to tangent variables $Z=(z,v)$ and normal
+$w$. Write the boundary as
+\[
+ 2\Re w+F(Z,\Im w)=0.
+\]
+Remove the purely holomorphic terms and their conjugates at $\Im w=0$ through order
+four by triangular changes of $w$, successively in increasing degree. The linear terms
+vanish. The cubic in $Z$ vanishes too. Indeed rescaling $Z$ by $d$ and $w$ by $d^3$
+would otherwise yield a rigid pseudoconvex cubic graph. Such a cubic is pluriharmonic
+by oddness of its Levi matrix, and the pure terms were removed.
+
+The quartic $Q_4$ is plurisubharmonic by the $d,d^4$ scaling. On every complex line
+$Z=\zeta V$ with $|V|=1$, the coefficient of $|\zeta|^4$ is strictly positive. The
+Laplacian on the line is nonnegative, with this coefficient proportional to its
+circular mean on the unit circle, and vanishing mean would make the restriction
+harmonic and hence zero. That would give contact greater than four. Compactness gives a
+positive minimum.
+
+This conclusion about the top quartic also applies after tangential translation of a
+rigid graph
+\begin{equation}\label{eq:13}
+ 2\Re w+P(Z)=0,\quad \deg P\le4,\quad P\ \text{plurisubharmonic},
+ \qquad [|\zeta|^4]P(\zeta V)>0\quad(V\ne0).
+\end{equation}
+At a zero-Levi point of~\eqn{13} one can first flatten by a complex linear normal shear
+and subtract pure terms. Other adapted complex linear coordinates and subsequent
+removal of pure terms give the same leading mixed quartic up to positive scaling and
+invertible tangent substitution. Indeed in coordinates with graph starting at degree
+four on $\Im w=0$, replacing a tangent variable by itself plus a multiple of $w$ cannot
+affect this jet on the normalized graph. Equivalently, the normal-form holomorphic
+tangent graph through degree three is uniquely determined by cancellation of the pure
+terms.
+
+No graph~\eqn{13} contains a germ of a complex curve. Indeed the tangential projection
+$Z(t)$ of such a curve through the chosen point would make $P(Z(t))$ harmonic.
+Translate the point and remove pure terms and the constant. The harmonic restriction
+then has only mixed terms and must vanish identically. By polarization
+$P(Z(t),\overline{Z(s)})=0$. Take the Zariski closure $X$ of the projected germ. The
+polarized identity holds on $X\times\bar X$ by applying polynomial vanishing in one
+variable at a time.
+
+Thus $X$ cannot be the whole plane since $P$ has a nonzero mixed quartic. It contains
+an algebraic curve. On an unbounded branch at infinity take a local meromorphic
+parametrization with leading pole $V\zeta^{-m}$, $m>0$, $V\ne0$ (the elementary
+plane-curve Puiseux theorem at infinity). The mixed coefficient
+$\zeta^{-2m}\bar\zeta^{-2m}$ is precisely $[|\zeta|^4]P(\zeta V)>0$, a contradiction.
+In this argument pure terms are removed at the point at which the germ starts,
+including the constant, and the harmonic restriction then vanishes. A nonconstant curve
+cannot have constant tangential projection on this graph.
+
+We next explain an explicit positive-rank test. Near a point with a strong $z$
+direction in a smooth graph, normalize by linear changes, remove pure terms and use a
+shear $z\mapsto z+\phi(v)$, $\phi=O(v^2)$, to remove terms $\bar z v^j$ and their
+conjugates through any fixed degree. At step $j$ the divisor is the strong Levi
+coefficient. Pure terms of the resulting degrees are removed by normal changes.
+
+These finite jets depend smoothly on the data with the strong coefficient bounded
+below. On a rigid polynomial graph the shear can be taken analytic by solving $P_{\bar
+z}(\phi(v),v,0,0)=0$ after linear normalization. Normal subtraction does not change the
+mixed terms. The same jet operations work with the graph variable $\Im w$ by increasing
+degree, since $F_{\Im w}(0)=0$.
+
+For~\eqn{13} the restriction at $z=0,\Im w=0$ after these changes has a first nonzero
+mixed term of some finite degree $m$, since otherwise the analytic graph contains a
+curve. The same finite-jet conclusion holds at an original positive-rank point of type
+at most four, by testing the normalized $v$ curve through order four. The following
+rescaling observation will be useful both for uniformity and for the multiplier test.
+
+Take a converging family of normalized graphs with the strong coefficient bounded below
+and with some weak mixed coefficient through a fixed degree $M\ge m$ bounded below in
+modulus. Denote the mixed homogeneous parts on the weak line by $P_j(v)$ and their
+maximum absolute coefficients by $A_j$. At depth $d\to0$ put
+\[
+ \lambda(d)=\min_{2\le j\le M,\ A_j>0}(d/A_j)^{1/j}.
+\]
+Then $c\sqrt d\le\lambda\le C d^{1/M}$. Dilate $(z,v,w)$ by $(\sqrt d,\lambda,d)$ and
+divide the graph by $d$. The limits are
+\begin{equation}\label{eq:14}
+ 2\Re w+a|z|^2+P_*(v),\quad a>0,\quad
+ P_*\text{ a nonharmonic subharmonic polynomial}.
+\end{equation}
+Indeed terms with at least two strong factors above quadratic vanish, and terms
+involving $\Im w$ vanish in the scaled remainder. A term linear in the strong variable
+that remains after the normalizations has the form $2\Re(z B(v,\bar v))$ with $B$
+mixed. Its scaled coefficients are bounded. Otherwise use as new normal scale the
+larger of $d$ and the square of the maximum coefficient of $B(\lambda v,\lambda\bar v)$
+before strong scaling, and change the strong scale to its square root. A subsequential
+limit would have a nonzero mixed $B$ and zero weak polynomial.
+
+In any such limit nonnegativity of the $v\bar v$ entry for all complex $z$ forces
+$B_{v\bar v}=0$, impossible. The same argument removes bounded mixed $B$ in the
+original limit. These arguments use convergence on each fixed compact set. Taylor
+remainders through degree $M$ in the weak variable are $O(\lambda^{M+1}/d)=o(1)$, and
+the corresponding linear-strong remainder is smaller. Taking higher jets if needed
+gives convergence with all fixed derivatives. One weak coefficient has scaled modulus
+one, proving~\eqn{14}.
+
+At a rigid positive-rank point having the finite weak jet just described, a finite Kohn
+multiplier test succeeds on a fixed neighborhood, also for sufficiently small smooth
+perturbations. Here are details. In normalized rigid coordinates put
+$L=\partial_v-(P_{v\bar z}/P_{z\bar z})\partial_z$ on functions independent of $\Im w$,
+and lift it tangentially on the boundary. Let $\Delta$ be the tangential Levi
+determinant in the graph frame. It is a scalar multiplier.
+
+Wedging the tangential gradient of any scalar multiplier with the strong row and
+dividing by the strong diagonal gives another scalar multiplier, its $L$ derivative.
+Conjugating scalar multipliers gives the $\bar L$ operation as well (scalar
+multiplication by a conjugate has the same subelliptic order by the order-lowering
+commutator, or the scalar real radical rule for multipliers). For a fixed graph with
+leading weak degree $m$, dilate by $(d^{1/2},d^{1/m},d)$ as above.
+
+In that frame the determinant is $d^{2/m-1}$ times the original determinant composed
+with dilation, and the lifted weak field acts on pullbacks by $d^{1/m} L$. The limit
+determinant is $a(P_m)_{v\bar v}$ with a nonzero derivative of order $m-2$ at zero. For
+a word of that length the scale powers cancel. Thus the original iterated multiplier is
+nonzero. For a smooth nonrigid perturbation use the same word in the actual graph frame
+with its strong row. Its nonvanishing persists by finite-jet continuity. This argument
+applies also to~\eqn{14} at any point, since translating a nonharmonic one-variable
+polynomial leaves a finite mixed jet. Rank two needs only the determinant itself.
+
+\subsection{Uniform subellipticity near a zero-rank limit}\label{sub:uniform}
+
+Consider smoothly converging pseudoconvex graph patches centered at a zero-Levi limit
+point with the quartic property in \subsect{tangent}. We claim a common positive
+subelliptic order and constant on a smaller patch for all sufficiently late members.
+This is a local statement. Write $\ell$ for the trace of the boundary Levi matrix in a
+smooth orthonormal frame with a unit normal normalization, extended constantly in the
+flattened real normal coordinate. It is nonnegative. Its complex tangential Hessian at
+the limit center is positive definite.
+
+In fact in the normalized graph the tangential quadratic jet of $\ell$ is a positive
+multiple of $\operatorname{tr}\partial\bar\partial Q_4$. Terms from the slope in the
+tangent frame start above second degree on the real slice since $F_Z=O(|Z|^3)$. For
+each unit $V$ the Hessian of this trace along $V$ is a sum of nonnegative terms, by
+nonnegativity of each diagonal entry of the Levi matrix of $Q_4$ and its vanishing at
+zero. In a basis starting with $V$ the first term is strictly positive by the circular
+mean condition. Hence with $r$ the signed defining coordinate, for fixed large $K$,
+\[
+ \Phi=\ell+K r^2\ge0,\qquad i\partial\bar\partial\Phi\ge c I
+\]
+on a uniform neighborhood, by continuity and the normal square. The statement is
+unchanged by preparing the coordinates once at the limit center before treating the
+nearby graphs.
+
+\paragraph{Positive trace at small scales.}
+At boundary points with $b=\ell>0$ small, prepare fresh unitary graph coordinates,
+remove pure terms through degree four, and dilate tangential variables by $\sqrt b$ and
+the normal by $b^2$. Use the graph divided by $b^2$. As the graphs and points tend to
+the limit center with $b\to0$, the resulting graphs are precompact on every fixed ball
+and all limits are of form~\eqn{13} with positive rank at the origin. Indeed the
+quadratic is bounded and has trace bounded below after scaling.
+
+Unbounded scaled cubic coefficients would give a pseudoconvex rigid nonzero mixed cubic
+limit by dividing instead by their size and increasing the normal dilation factor by
+that size. This new normal scale still tends to zero, being $O(b^{3/2})$ in the
+unbounded case. Oddness again excludes that cubic. The quartic has the stated property
+by continuity of prepared jets at the zero-rank center, and higher terms vanish by
+Taylor expansion.
+
+Thus on a fixed ball about zero these rescalings have a common subelliptic estimate by
+the positive-rank multiplier test and compactness. To see the uniform quantifiers, if
+no fixed radius, order and constant worked after shrinking about the limit point, take
+failing patches tending to it with trial radii and orders tending to zero and constants
+tending to infinity. The convergent scaled subsequence has a finite nonvanishing word
+at its center, contradicting this choice.
+
+For $0<a\ll1$ this yields the following estimate on the part of the original patch
+where $\ell\ge a$, for forms $U$ supported there (a fixed constant multiple of $a$
+works as well).
+\begin{equation}\label{eq:15}
+ \|U\|_{\epsilon_0}^2\le C a^{-B} Q(U),\qquad \epsilon_0>0.
+\end{equation}
+Here and below $B$ denotes a finite exponent allowed to increase. We explain why the
+changes of metric in~\eqn{15} cost only powers. For a holomorphic coordinate map
+$x=F(y)$ to the original variables, identify coefficients of a $(0,1)$ form with the
+vector contracted against $\partial r$. Use the transformed vector $(F')^{-1}U(F(y))$
+in the new Euclidean metric. It satisfies the new normal condition. Its antiholomorphic
+derivatives involve only antiholomorphic derivatives of $U$, since $(F')^{-1}$ is
+holomorphic.
+
+The boundary Levi quadratic form transforms by the chain rule, up to the normalization
+of the defining gradient. The unweighted basic identity expresses the energy by the sum
+of squares of these antiholomorphic derivatives and the boundary Levi integral. All
+volume, area, gradient ratios and maps in either direction have polynomial bounds in
+$1/b$ by the explicit dilation and bounded triangular jets. This transfers the estimate
+for compactly supported forms on the patch, including the Sobolev norms by order-zero
+and order-one changes of variables and interpolation, or the fractional difference
+integral.
+
+In particular each scaled ball contains a physical neighborhood of radius $c a^B$ if
+$b\ge a/2$. Cover by a grid on a smaller such scale, using the bounded first
+derivatives of $\ell$, bounded overlap or even polynomial cardinality, and a smooth
+partition with polynomial derivative bounds. At greater interior depth use the ordinary
+interior elliptic estimate with polynomial cutoff costs. This proves~\eqn{15} with
+fixed $\epsilon_0$, decreased below one if necessary.
+
+\paragraph{The low-trace part.}
+On $\Phi\le2a$ use the bounded weight $\psi=\kappa e^{\Phi/a}$, $\kappa>0$ small fixed.
+There $i\partial\bar\partial\psi\ge c'/a$ and $|\partial\psi(U)|^2\le \kappa
+e^2\,\partial\bar\partial\psi(U,\bar U)$. The weighted basic identity with the weighted
+adjoint, absorbing this last error, gives
+$\|U\|^2\le C a Q(U)$ for forms supported there. Apply it to $\chi(\Phi/a)U$ with
+$\chi=1$ through 1 and supported below 2. Derivative errors are supported on
+$a\le\Phi\le2a$. Choose a second cutoff $\zeta_a$ equal to one for $\Phi\ge a$, zero
+for $\Phi\le a/2$, with polynomial derivative bounds. The result is
+\[
+ \|U\|^2\le C a Q(U)+C a^{-B}\|\zeta_a U\|^2 .
+\]
+On the support of $\zeta_a$, either $\ell\gtrsim a$ or $|r|\gtrsim\sqrt a$.
+Thus~\eqn{15} and interior ellipticity, with a further cutoff, give $\|\zeta_a
+U\|_{\epsilon_0}^2\le C a^{-B}Q(U)$. Tangential Sobolev interpolation between
+$\epsilon_0$ and $-1$ in a fixed boundary chart now gives
+\begin{equation}\label{eq:16}
+ \|U\|^2\le C a Q(U)+C a^{-B_1}\|U\|_{-1,\mathrm{tan}}^2.
+\end{equation}
+Indeed in the second term split tangential frequencies at $a^{-B_2}$ for large $B_2$,
+absorbing the high-frequency part into $a Q$. Multiplication by $\zeta_a$ on order $-1$
+costs at most a power by duality.
+
+For explicitness, pass to a subelliptic estimate by using tangential Littlewood--Paley
+annuli $|\xi|\asymp 2^j$ in flattened coordinates, in a frame with last coefficient
+zero on the boundary. Apply~\eqn{16} to the projected coefficients with an outer cutoff
+identically one on a neighborhood of the input support. Off that neighborhood the
+tangential kernel is $O_N(2^{-Nj})$ as an $L^2$ operator by rescaling and separation.
+The order $-1$ norm after cutoff is $\lesssim2^{-j}\|U\|_2$. Each projected energy is
+$\lesssim Q(U)$.
+
+Here is the commutator detail for that assertion. For a first-order tangential term,
+integrate the input derivative by parts in the kernel of the commutator with the smooth
+coefficient. The factor given by the coefficient difference is bounded by the
+tangential separation, giving uniform $L^1$ kernel bounds in each variable. For a
+normal derivative commute only its coefficient and then express $\partial_r U$ by a
+smooth left inverse of the normal symbol of $(\bar\partial,\bar\partial^*)$, applied to
+the system, tangential first derivatives and order-zero terms.
+
+The same integration by parts works on those tangential terms. Frame and cutoff
+derivatives cost only $L^2$. This proves the claimed single-band bound. Take
+$a=2^{-\alpha j}$ for small $\alpha>0$ with $\alpha B_1<1$. The squared norm of each
+band is $\lesssim (2^{-\alpha j}+2^{-j}) Q(U)$, giving a positive tangential order
+after summation. The same normal-symbol identity controls $\partial_r U$ in tangential
+order $\epsilon-1$ for that order $0<\epsilon<1$. Even extension of the coefficients in
+the normal variable and the Fourier inequality
+\[
+ (1+|\xi|^2+\nu^2)^\epsilon
+ \lesssim (1+|\xi|^2)^\epsilon+\nu^2(1+|\xi|^2)^{\epsilon-1}
+\]
+give the full local estimate. This proves the uniform zero-rank claim.
+
+\subsection{Nested charts at a boundary point}\label{sub:nested}
+
+Let $\delta$ denote distance to $\partial G$. We describe chains of local sets at any
+boundary footpoint $b$ for an interior point $x$ with small $\delta(x)$. Denote depth
+scale by $d$, and the real volume Jacobian of the physical chart by $V(d)$. All charts
+are from a fixed small ball in normalized coordinates and have the following
+properties.
+
+\begin{enumerate}[label=\arabic*.]
+\item In the ball the domains have uniformly smooth graphs with a fixed normal
+derivative lower bound after dividing the defining function by $d$. On a smaller fixed
+ball there is a common positive subelliptic estimate. The point $x$ is in the central
+part for $d\ge A\delta(x)$ with $A$ a sufficiently large fixed constant.
+\item Sets at successive scales are nested with an inner neighborhood common to each
+pair. The two chart transitions and inverses have bounded first derivatives on the
+portions used. In particular cutoffs supported in the smaller chart and equal to one on
+its central part have bounded gradients in the next coordinates.
+\item Scales increase geometrically up to a last scale bounded below independently of
+$b$. Successive ratios are bounded. For smaller and larger scales $d,d'$ in a chain,
+\[
+ V(d')/V(d)\gtrsim(d'/d)^2 .
+\]
+In each chart the integral of $\delta^{-\epsilon}$ is at most $C_\epsilon
+V(d)d^{-\epsilon}$ for $0<\epsilon<1$, by integration in the graph normal. The
+Euclidean distance and a fixed smooth defining function are comparable in the original
+collar.
+\end{enumerate}
+
+We verify the construction. Near a positive-rank boundary point use the finite
+preparation with a fixed strong coefficient lower bound and a finite weak jet lower
+bound from \subsect{tangent}. For $d$ small use $(\sqrt d,\lambda(d),d)$, in those same
+prepared coordinates for every $d$. Compactness of the limits~\eqn{14} and the finite
+multiplier test give property 1. The radii increase by factors between $(d'/d)^{1/M}$
+and $d'/d$, and $V=d^3\lambda^2$.
+
+Near an original rank-zero point use the quartic preparation at each footpoint and put
+$\ell_b$ equal to its Levi trace. For $d\ge \ell_b^2$ use $(d^{1/4},d^{1/4},d)$. The
+same argument as in \subsect{uniform} bounds the cubic after scaling, including when
+$\ell_b=0$. The limits on shrinking patches are~\eqn{13} with rank possibly zero. The
+two preceding local estimates give a uniform ball and estimate by extraction. Here
+$V=d^3$.
+
+When $\ell_b>0$, at the transition $d_0=\ell_b^2$ the normalized graph has positive
+rank with a uniform strong coefficient. In this \emph{fixed} transition chart prepare
+the strong variable once, then use the positive-rank construction at relative depths
+$d/d_0$ below a small fixed constant. This is uniform because the transition limits
+have a finite weak jet as proved for~\eqn{13}. A finite collection of jet orders,
+normalizations, and lower bounds suffices by compactness. Use $V=d_0^3
+(d/d_0)^3\lambda(d/d_0)^2$ up to bounded constant factors.
+
+In each regime use a fixed ratio, for example 2, with a possible final adjustment by a
+bounded factor. The normalized balls may be chosen equal within a regime. At the
+transition, end the inner regime at a fixed small relative depth so its ball lies
+inside the transition ball. The transition map there is a bounded prepared map and a
+fixed-ratio dilation with all radii bounded below. This accounts for a single bounded
+jump. If the starting depth falls in that jump take the next larger scale.
+
+At the top, shrinking the original footpoint neighborhood first ensures $\ell_b^2$ is
+below a fixed top scale near zero rank. Finitely many original neighborhoods suffice.
+All compactness assertions here are local at each original limiting point, using first
+a sufficiently small normalized ball and then sufficiently small original neighborhood
+and upper scale. A contradicting sequence with neighborhood and upper scale tending to
+zero would have one of the smooth limits already treated.
+
+Normal translation of $x$ from $b$ has normalized size $O(\delta(x)/d)$ since the
+smallest radius is at least a constant times the relative depth and the prepared
+changes have bounded derivatives. This proves all three properties. One can use
+intersections of the domain with the chart balls. They are pseudoconvex, the local
+Neumann estimates are used only on the central smooth patch, and the $L^2$ existence
+estimate on the entire intersection needs only its bounded diameter in chart
+coordinates. If necessary take the direct sum over components.
+
+\subsection{Localization by successive differences}\label{sub:localize}
+
+Write $U_j$ for the increasing local sets just constructed, $d_j,V_j$ their scales and
+Jacobians. Append $G$ as the last larger domain. Use $P_j$ for projection on $U_j$ and
+restrict global inputs when applying it. For inputs supported away from the central
+neighborhood of $U_j$,
+\begin{equation}\label{eq:17}
+ |P_j f(x)|\lesssim V_j^{-1/2}\|f\|_{L^2(U_j)}.
+\end{equation}
+Indeed in normalized coordinates write $f-P_j f=\bar\partial^*u$ with
+$u=N_1\bar\partial f$ for smooth compactly supported inputs. The $L^2$ existence
+estimate in bounded diameter gives $\|u\|_2\lesssim\|f\|_2$, also seen by taking the
+adjoint of $\bar\partial^*N_1$ on functions. On the central patch $\square u=0$ with
+the Neumann conditions. The uniform local estimate and Sobolev embedding bound
+$\bar\partial^*u(x)$ there. Approximation with separation proves~\eqn{17} for $L^2$
+inputs. The factor $V_j^{-1/2}$ is the sole norm conversion because the holomorphic
+charts have constant determinant.
+
+For arbitrary $f$ we have
+\begin{equation}\label{eq:18}
+ |(P_{j+1}-P_j) f(x)|\lesssim V_j^{-1/2}\|f\|_{L^2(U_{j+1})}.
+\end{equation}
+In the next coordinates put $g=f-P_{j+1}f=\bar\partial^*u$, with the same norm bound.
+This representation for $L^2$ follows by closure or the adjoint solution operator. Take
+a real cutoff $\chi$ equal to one on the central neighborhood of $U_j$, supported away
+from its artificial sides. Pair $g$ on $U_j$ with a holomorphic $L^2$ function $h$. The
+product $\chi h$ extended by zero belongs to the maximal $\bar\partial$ domain on
+$U_{j+1}$, so
+\[
+ \langle g,h\rangle_{U_j}
+ =\langle (1-\chi)g,h\rangle_{U_j}
+       +\langle u,h\bar\partial\chi\rangle_{U_{j+1}} .
+\]
+All these integrals can use next-chart volume, a common constant multiple of physical
+volume. Thus $P_jg$ is the projection of an input supported off the center with
+physical $L^2$ norm $\lesssim\|f\|_{L^2(U_{j+1})}$. Use~\eqn{17} and
+$P_jP_{j+1}f=P_{j+1}f$ on $U_j$. The final comparison to the original domain uses the
+positive lower bound on the last physical scale. This proves~\eqn{18}.
+
+For an input supported outside $U_j$, telescope from $P_j f=0$ and sum~\eqn{18} by
+volume growth. By Hilbert duality,
+\[
+ \|K_G(x,\cdot)\|_{L^2(G\setminus U_j)}\lesssim V_j^{-1/2}.
+\]
+On all of $G$ the bound is $C V_0^{-1/2}$ by the holomorphic mean value estimate in a
+fixed interior ball in the first normalized chart. Such a ball exists since
+$d_0\asymp\delta(x)$ here, with $d_0$ denoting the starting depth. Integrate over
+$U_0$, the successive differences $U_{j+1}\setminus U_j$, and the final complement by
+Cauchy--Schwarz. Property 3 with $2\epsilon<1$ gives
+\[
+ \int_G |K_G(x,y)|\,\delta(y)^{-\epsilon}dV(y)
+ \lesssim \sum_j d_j^{-\epsilon}+1
+ \lesssim \delta(x)^{-\epsilon}.
+\]
+Points away from the collar use the mean value estimate directly. Kernel symmetry and
+Schur's test with weight $\delta^{-\alpha}$ for $\alpha\max(p,q)<1/2$ prove
+Theorem~\ref{thm:four}.
+
+\paragraph{Consequence and limit of the method.}
+At a zero-Levi point the normalized graph has no cubic and a mixed quartic. If the line
+condition on the quartic fails, there is a tangent holomorphic line in prepared
+coordinates with no fourth-order term. On that line the degree-five term, if present
+after removal of pure terms, has nonnegative Laplacian by the boundary Levi inequality
+to leading order (the slope is of higher order along the line in the line direction).
+Oddness makes it harmonic.
+
+Thus type strictly below six also forces the quartic condition at a zero-Levi point. At
+positive rank the argument only needs some bounded finite type. Consequently the
+absolute Bergman operator is bounded for all $1<p<\infty$ in dimension three whenever
+the maximum type is strictly below six. \sect{I} gives a counterexample at type eight.
+Without Reinhardt symmetry the general type-six case in dimension three remains open.
+For instance, consider the boundary of
+\[
+ \bigl\{|z|^6+|v|^6+|zv|^2+|W|^2<1\bigr\}
+\]
+at $(0,0,1)$. With normal scale $\delta$ and tangential scales $\delta^{1/4}$, the
+rigid limit is $2\Re w+|zv|^2=0$. Its boundary contains both complex coordinate axes in
+$w=0$. Neither the positive-rank finite-word test at points of those lines nor the
+quartic argument above can be applied to such a limit.
+
+\section{Sharp type thresholds under Reinhardt symmetry}\label{sec:V}
+
+Consider any supporting sequence in \subsect{cone}. Pass to limiting physical radii. A
+coordinate moved by $A$ necessarily vanishes in the limit. The origin cannot be a
+boundary point by rotation invariance and regularity, so at most $n-1$ coordinates
+move. If at most one moves, neither obstruction in Proposition~\ref{prop:cone} can
+occur. Indeed a one-dimensional coordinate space $A$ has bounded $a_j$ in its moving
+coordinate, and its cone is the positive coordinate ray by $k(e_j)\ge1$. This covers
+dimensions one and two.
+
+Write $I$ for all coordinates moved by $A$. Choose a \emph{surviving} log coordinate
+with nonzero normal derivative. With its inward sign chosen positive, the boundary
+locally requires an inward displacement $\phi(U;\xi)$ from the level at $U=0$, where
+$U_j=|z_j|^2$ for $j\in I$ and the remaining parameters $\xi$ are physical radii or
+squared radii fixed at their current values. The zero-displacement convention subtracts
+the level at $U=0$ at these same parameters. Thus $\phi(0;\xi)=0$. It is smooth and
+nondecreasing in the $U_j$ by completeness. The normal derivative has uniform bounds
+away from zero. Consequently for fixed $d$ supported on $I$ and fixed $t$, the scaled
+change
+\[
+ \lambda\big(\phi((U_j e^{-2td_j})_j;\xi)-\phi(U;\xi)\big)
+\]
+equals $\lambda f(x+td)$ times a positive factor tending to a common constant, by the
+defining equation and the mean value formula. Along each axis at the limiting
+parameters the first nonzero power of $U_j$ has positive coefficient, with twice its
+degree at most the type bound, by the holomorphic coordinate curve.
+
+\paragraph{Maximum type strictly below six, in any dimension.}
+Each pure degree is at most two. Write $b_j(\xi)=\phi_{U_j}(0;\xi)\ge0$. Uniformly near
+the limit,
+\begin{equation}\label{eq:19}
+ \phi(U;\xi)\asymp \sum_{j\in I}\big(b_j(\xi)U_j+U_j^2\big).
+\end{equation}
+For the lower bound use monotonicity and the separate axis estimates. A limiting linear
+coefficient stays positive or a limiting quadratic coefficient does. The upper bound
+follows by Taylor expansion with bounded second derivatives.
+
+Choose one $d\in A$ nonzero on every index of $I$, avoiding finitely many hyperplanes.
+We claim $\lambda\phi(U;\xi)=O(1)$. Otherwise, along a subsequence tending to infinity,
+the ratio of the displaced to the original $\phi$ tends to one for \emph{each fixed
+real} $t$ by boundedness of the scaled change. Some summand of~\eqn{19} is a fixed
+positive fraction of $\phi$ on a subsequence. A sufficiently large fixed $t$ of the
+appropriate sign increases this summand by an arbitrarily large factor, contradicting
+the uniform lower bound.
+
+Thus the claim holds. Each term on the right of~\eqn{19} times $\lambda$ is bounded.
+Every fixed log displacement in the whole coordinate space of $I$ therefore has bounded
+scaled change, so this whole space is $A$ by grouping (the smooth small-radius
+requirement already holds for $I$). For each $j$ some scaled summand involving $j$ has
+positive limit after extraction. Otherwise the axis variation might a priori involve
+mixed terms. To see why it cannot, in the Taylor expansion at $U=0$ the mixed products
+with $U_j$ are $o(1/\lambda)$ by $\lambda U_j^2\to0$ and $\lambda U_i^2=O(1)$, and the
+linear term is negligible by assumption. This contradicts $k(e_j)\ge1$.
+
+It follows from~\eqn{19} that any direction with $d_j<0$ for some $j\in I$ gives a
+limiting function $F(td)$ unbounded above as $t\to+\infty$. All positive coordinate
+directions are in $C$. Hence $C$ is the orthant and neither obstruction occurs.
+
+\paragraph{Maximum type strictly below eight in dimension three.}
+It remains to treat two moving coordinates, so there is just one surviving normal
+coordinate and no parameter $\xi$. With $u,v$ the squared radii, the pure degrees $m,l$
+are at most three. We have
+\begin{equation}\label{eq:20}
+ \phi(u,v)\asymp u^m+v^l+\gamma uv,\qquad
+ \gamma=\begin{cases}
+ {[uv]}\phi & m,l\ge2,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+When present this coefficient is nonnegative by $\phi_u(0,v)\ge0$. Monotonicity gives
+both pure lower bounds. The mixed remainder after the quadratic is $O(u^2v+uv^2)$ by
+factoring $uv$ from the difference from the two axis restrictions. It is controlled by
+$C(u^3+v^3)$ and is $o(uv)$. A linear pure term absorbs a mixed quadratic. These facts
+give both bounds in~\eqn{20}.
+
+If $A$ is contained in $d_1+d_2=0$, no obstruction is possible. Otherwise choose $d\in
+A$ with $d_1,d_2,d_1+d_2$ all nonzero. The same fixed-$t$ argument with~\eqn{20} gives
+$\lambda\phi=O(1)$ and $A$ is the entire moving coordinate plane. Extract limits of the
+three nonnegative scaled terms in~\eqn{20}. The cone $C$ is exactly the intersection of
+the inequalities
+\[
+ d_1\ge0,\qquad d_2\ge0,\qquad d_1+d_2\ge0
+\]
+for the respective terms having \emph{positive} limit. Indeed a violated inequality
+makes the limiting forward function unbounded above, and if all hold the function
+remains bounded in both signs of its value for $t\ge0$ by~\eqn{20}. This uses
+comparison constants independent of the fixed $t$ before passage to the limit. An
+absent coordinate from all active inequalities would give $k(e_j)=0$, impossible. With
+two active pure inequalities we get the orthant. With one and the sum inequality the
+only other ray has sum zero. With just the sum inequality the lineality has sum zero
+and the quotient ray is a coordinate image. Thus neither cone obstruction can occur.
+
+\sect{I} realizes type eight in dimension three, and the following examples realize six
+in every larger dimension. These thresholds concern both projections and include smooth
+nonpolynomial defining functions.
+
+\paragraph{Smooth examples beyond polynomial equations.}
+In dimension three add $h(u)=e^{-1/u}$ for $u>0$, $h(0)=0$, to either
+$u^3+v^3+uv+|W|^2$ or $u^4+v^4+uv^2+|W|^2$ at level one. This addition is smooth and
+flat at zero. It is increasing and plurisubharmonic on $u\le1$ since $(u
+h'(u))'=e^{-1/u}(1-u)/u^3$ for $u>0$. The radial derivative gives regularity. The same
+type bounds hold by circular averaging along curves. At a boundary point with $u<1$ the
+extra subharmonic term cannot lower the first positive mean from the squared
+holomorphic terms, and the unchanged coordinate curve at the normal pole attains the
+bound.
+
+The first domain thus has full range by the type bound above. For the second domain,
+the two lower rectangles of \sect{I} still fit with the same power estimates since
+$h(u)=o(u^4)$. By domain inclusion the \emph{volume} Hilbert moment of $z_2W^N$ can
+only decrease. The resulting volume character obstruction gives $I(G)=\{2\}$.
+Theorem~\ref{thm:range} then gives the same range for the Szeg\H{o} projection. This
+transfer avoids any comparison of surface Jacobians under the perturbation.
+
+\section{Type six in dimensions four and higher}\label{sec:VI}
+
+Let $k=n-3\ge1$ and $u,v,s$ be the squared moduli of $z_1,z_2,z_3$, respectively, and
+let $W\in\mathbb{C}^k$. Write
+\[
+ F=u^3+v^3+s^3+uv+us,\qquad G_6=\{F+\|W\|^2<1\}.
+\]
+The sum-of-squares argument of \sect{I} gives smoothness, analyticity, completeness,
+pseudoconvexity and maximum type exactly six. Use $m=z_1 W_1^N$. The weighted radial
+integral at exponent two, after removing the normal prefactor, is bounded above by
+\[
+ \int_0^1 u\,\min(1,(Nu)^{-1})^2\,du=N^{-2}(1/2+\log N).
+\]
+For $X=1/3,2/3$ take $u\asymp N^{-X}$ and $v,s\asymp N^{-(1-X)}$ with small factors.
+Then $F\le1/(2N)$, and the radial integral at exponent $r$ is at least $c_r
+N^{-2-(r/2-1)X}$. The two exponent choices give a single-character lower bound
+\[
+ c_p N^{|1/2-1/p|/3}/(1+\log N).
+\]
+The same simplex factors as in \sect{I} give range $\{2\}$ in volume and area,
+completing the proof of Theorem~\ref{thm:type}.
+
+There is also a version with a single weak point. Set $H=F+\|\eta\|^2$ with
+$\eta\in\mathbb{C}^{n-4}$, use the equation of \sect{I}
+with $B=u+v+s+|z_1+z_2+z_3|^2$, and replace $m$ there by $z_1$. The linear normal term
+gives smoothness at zero. Elsewhere the real radial derivative is positive on the
+boundary, and the differentials of $w,\eta,wz_j$ span there, giving strict
+pseudoconvexity.
+
+Pure cubes give maximum type six and the connectivity argument in \sect{I} applies. On
+$|w|<t$ the $m$-weighted tangential volume costs $O(t^{n-4}t^2L_t)$ by integrating
+$u\min(C,Ct/u)^2$. Together with the normal cost this gives~\eqn{1}. The boxes now give
+$\|m\|_r^r\gtrsim t^{n+(r/2-1)X}$, so both projections have range $\{2\}$
+and the same restricted weak type failures. The two equations for the flat displacement in
+squared-modulus exponents are $d_1+d_2=d_1+d_3=0$. Their common null direction
+$(1,-1,-1)$ has nonzero sum. Dropping the third variable leaves the balanced pair
+$(1,-1)$.
+
+\newpage
+\section{Neumann estimates on the type-eight domains}\label{sec:VII}
+
+We show that the bounds of \sect{II} are attained at $p=2$. By Catlin's
+criterion~\cite{Catlin}, uniformly bounded plurisubharmonic weights with Hessian
+$\ge c\delta^{-2\epsilon}I$ in the inner strip of width $\delta$ give a subelliptic
+estimate of order $\epsilon$ on $(0,1)$-forms. Subelliptic regularity~\cite{FK,Straube}
+then gives gains of $2\epsilon$ for $N_1$ and $\epsilon$ for $C=\bar\partial^*N_1$
+at every nonnegative Hilbert order.
+
+On either domain of \sect{I}, the sum-of-squares defining function $\rho$ satisfies
+$\partial\bar\partial\rho\ge\operatorname{diag}(16u^3,16v^3,I_{n-2})$ in the
+complex Hessian convention. For small $\delta>0$ put
+\[
+ \Psi_\delta=e^{\rho/\delta}
+   +\kappa\{\chi(u/\delta^{1/4})+\chi(v/\delta^{1/4})\},
+\]
+where $\chi$ is smooth and nonnegative, $\chi(t)=t$ on $[0,1]$ and $\chi(t)=0$ for $t\ge2$.
+In $-\delta<\rho<0$ each small coordinate contributes $\kappa\delta^{-1/4}$ to
+the Hessian. On $1\le u/\delta^{1/4}\le2$ the adverse contribution is bounded by
+$C\kappa\delta^{-1/4}$, dominated by $16e^{-1}u^3/\delta$ for small fixed $\kappa$.
+The same holds for $v$. To obtain plurisubharmonic weights on all of $G$, compose
+$\Psi_\delta$ with a smooth convex nondecreasing function constant below $e^{-2}$
+and equal to the identity above $e^{-1}$. Choose $\kappa$ small enough to confine
+the nonconstant part to $\rho>-3\delta$ and repeat the domination with $e^{-3}$.
+
+These bounded weights have Hessian $\gtrsim\delta^{-1/4}I$ on the strip and
+derivatives of order $j$ bounded by $O_j(\delta^{-j})$ by the chain rule. Thus
+$\epsilon=1/8$ gives $N_1:H^s\to H^{s+1/4}$ and $C:H^s\to H^{s+1/8}$ for $s\ge0$.
+The same $1/8$ gain for $C^*$ at order zero follows from $\bar\partial^*C^*=I-P$,
+$\bar\partial C^*=0$ and the subelliptic estimate. Sharpness follows from \sect{II}.
+
+\subsection{Banach space estimates down to order zero}\label{sub:banach}
+
+Let $D_{\mathbb{R}}=2n$ and $(T,g)=(N_1,1/4)$ or $(C,1/8)$. For \emph{every} $s\ge0$
+and $1<p<\infty$ with $d=D_{\mathbb{R}}|1/p-1/2|\le g$ we have
+\begin{equation}\label{eq:21}
+                 T:W^{s,p}\longrightarrow W^{s+g-d,p}.
+\end{equation}
+As in \sect{II}, we use Bessel potential restrictions componentwise.
+
+For $p<2$ choose $1/p_0=1/2+g/D_{\mathbb{R}}$. We have $T^*:L^2\to H^g$ by
+self-adjointness for $N_1$ and the preceding estimate for $C^*$. The critical embedding
+$H^g\hookrightarrow L^{p_0'}$ therefore gives by duality $T:L^{p_0}\to L^2$, agreeing
+with the Hilbert operator on $L^2$. Interpolate this bound with $T:L^2\to H^g$ at
+$\theta=1-d/g$ to obtain $T:L^p\to H^{g-d}$.
+
+We also have $W^{d,p}\hookrightarrow L^2$, so $T:W^{d,p}\to H^g$. Complex
+interpolation of these last two estimates at $s/d$ gives $T:W^{s,p}\to H^{s+g-d}$ for
+$0\le s\le d$, using the endpoint bounds themselves at the ends. For $s\ge d$ use
+$W^{s,p}\hookrightarrow H^{s-d}$ and the nonnegative-order Hilbert theorem. In both
+cases finish with $H^{s+g-d}\hookrightarrow W^{s+g-d,p}$.
+
+For $p>2$ compose $W^{s,p}\hookrightarrow H^s$, the Hilbert estimate and
+$H^{s+g}\hookrightarrow W^{s+g-d,p}$. At $p=2$ use the Hilbert theorem directly. The
+critical embeddings have finite target exponent. The interpolation identities follow by
+smooth-domain extension and restriction for Bessel potentials~\cite{Triebel}, and the
+equal-order embeddings by finite measure at integer orders followed by interpolation.
+In particular $d=g$ gives order preservation, including $s=0$. No estimate for a
+Neumann operator at negative Hilbert input order is invoked.
+
+\section{Sharp Sobolev loss on the type-eight Reinhardt domain}\label{sec:VIII}
+
+To prove Theorem~\ref{thm:sharp} we return to $\Omega$ of \sect{I}, with $W$ in the
+original centered coordinates. Use ordinary surface area or volume. Put
+\[
+        \alpha_p=\frac{|1/2-1/p|}{8}=\frac{|\tau|}{16}.
+\]
+For $A=P_\Omega$ or $S_{\partial\Omega}$, $1<p<\infty$, and $s,t\ge0$,
+\begin{equation}\label{eq:22}
+                A:W^{t,p}\longrightarrow W^{s,p}
+          \quad\Longleftrightarrow\quad t\ge s+\alpha_p .
+\end{equation}
+Use intrinsic Bessel potential spaces on the boundary and restrictions in the domain.
+We first prove boundedness at equality. Larger input orders then follow by Sobolev
+embedding.
+
+\subsection{A uniform estimate for a pair of logarithmic points}\label{sub:pair}
+
+Use the supporting point $u_a$ in \sect{III} and the frequency band $|a|\asymp L$. In
+this estimate $x_i$ denotes a negative log modulus. The rows of the defining
+exponential sum are
+\[
+ B_1=8e_1,\quad B_2=8e_2,\quad B_3=2e_1+4e_2,\quad
+ B_{j+1}=2e_j\ (3\le j\le n).
+\]
+Write $\mu_i=\lambda e^{-B_i\cdot u_a}$, so $\lambda=\sum_i\mu_i\asymp L$ and
+$a=\sum_i\mu_i B_i$. This follows by the supporting normal equation and the bounded
+positive row sums. For $x\in\overline P$, $h=x-u_a$ and $\psi(v)=e^{-v}-1+v$,
+\begin{equation}\label{eq:23}
+ s_a(x)=\lambda\big(1-\sum_i e^{-B_i\cdot x}\big)
+                        +\sum_i \mu_i\psi(B_i\cdot h).
+\end{equation}
+Put $S_i(x)=\mu_i\psi(B_i\cdot h)$ and $S=S_1+S_2+S_3$. We claim, for every fixed
+$\varepsilon>0$,
+\begin{equation}\label{eq:24}
+ |e\cdot(x-y)|\le \tfrac1{16}\log L+C_\varepsilon+
+             (1+\varepsilon)\big(s_a(x)+s_a(y)\big)
+ \quad (x,y\in\overline P).
+\end{equation}
+We can take $\varepsilon<1$. For $j\ge3$, $\mu_{j+1}=a_j/2\ge1/2$. The inequality
+$|v|\le(1+\varepsilon)\psi(v)+C_\varepsilon$ gives $|h_j|\le(1+\varepsilon)
+S_{j+1}(x)+C_\varepsilon$. We need the displayed logarithm only once, for the sum of
+the first two coordinates.
+
+Let $H>1$ be a large constant to be fixed. Among $M=1,H,H^2,H^3$ choose one for which
+no $\mu_i$, $1\le i\le3$, lies in $(M,HM]$. Call these three rows small if $\mu_i\le M$
+and large otherwise. On large rows
+\[
+                  |B_i\cdot h|\le C+2S_i(x)/(HM)
+\]
+by $|v|\le 2\psi(v)+C$. If two rows are large, their linear independence gives
+$|h_1+h_2|\le C+C S(x)/H$. If only the first pure row is large, use
+\[
+ |a_2 h_2|\le S_2(x)+S_3(x)+C M+2\mu_3 |h_1|,
+\]
+from $|v|\le\psi(v)+C$. Since $a_2\ge1$ and $\mu_3\le M$, we get $|h_1+h_2|\le
+(1+C/H)S(x)+C_H$. For the second pure row exchange the indices and use $4\mu_3|h_2|$
+for the error. This proves the requisite pair bound in these cases.
+
+If a row is small then
+\[
+ B_i\cdot x\ge\log\lambda-\log(C_H(1+S(x))).
+\]
+Indeed $\mu_i e^{-B_i\cdot h}\le C(\mu_i+S_i(x))$. If only the mixed row is large, put
+$b=\log(\lambda/\mu_3)$, so $0\le b\le\log\lambda$. Then $2x_1+4x_2=b+O(1+S(x)/H)$, and
+both pure lower bounds hold. Using $x_1+x_2=(2x_1+4x_2)/4+x_1/2=(2x_1+4x_2)/2-x_2$, the
+sum lies in the interval
+\[
+ \left[ b/4+(\log\lambda)/16,\quad b/2-(\log\lambda)/8\right]
+\]
+up to errors of $C_H+C\log(1+S(x))+C S(x)/H$ in each inequality. The upper endpoint
+minus the lower is at most $(\log\lambda)/16$. The same endpoints apply at $y$.
+Subtract the lower estimate for one point from the upper estimate for the other, then
+interchange them. This works even if the nominal endpoints are reversed.
+
+Finally suppose all three rows are small. Write $l=\log\lambda$ and take $L$ large so
+$l>0$. The three lower bounds show that adding $C_H+C\log(1+S(x))$ to each of $x_1,x_2$
+puts the pair in
+\[
+ Q_l=\{X_i\ge l/8,\quad 2X_1+4X_2\ge l\}
+     =\operatorname{conv}\{(l/4,l/8),(l/8,3l/16)\}+\mathbb{R}_+^2.
+\]
+Denote $a_{12}=(a_1,a_2)$. It has bounded entries between $1$ and $C_H$. At the
+supporting point,
+\[
+ a_{12}\cdot (u_a)_{12}
+ =\sum_{i\le3}\mu_i(l-\log\mu_i)
+ \le \min_{Q_l} a_{12}\cdot X+C_H,
+\]
+since $-\mu_i\log\mu_i$ is bounded above. Also $a_{12}\cdot h_{12}\le S(x)+3M$ by
+$v\le\psi(v)+1$. Thus the added pair in $Q_l$ has objective at most the minimum plus
+$S(x)+C_H(1+\log(1+S(x)))$. Its nonnegative recession part in the displayed
+decomposition has coordinate sum at most this excess, by integrality and positivity of
+the entries of $a_{12}$. The segment has sums from $5l/16$ to $6l/16$.
+
+Subtracting the added corrections proves the required comparison at $x,y$. In all cases
+take $H$ sufficiently large, then absorb logarithmic errors into $\varepsilon
+S+C_\varepsilon$ with sufficiently small coefficients. Summing the independent row
+costs via~\eqn{23} proves~\eqn{24}. Bounded frequencies can be handled by the same
+elementary coordinate bound $x_i\ge0,\ a_i\ge1$ and a larger constant.
+
+\subsection{Compensation by an angular potential}\label{sub:compensation}
+
+Let $\Lambda_\theta=(1-\Delta_{\mathbb{T}^n})^{1/2}$ in the rotational action. We claim
+that $A\Lambda_\theta^{-\alpha_p}$ is bounded on $L^p$. For $p=2$ this is immediate.
+Otherwise choose $\varepsilon$ in~\eqn{24} so $|\tau|(1+\varepsilon)<1$. The effect of
+the tilt in the centered numerator of \subsect{bands} is bounded by
+\[
+ C L^{\alpha_p}\exp\{|\tau|(1+\varepsilon)(s_a(x)+s_a(y))\}.
+\]
+On the high bands the added symbol $(1+|\xi-e|^2)^{-\alpha_p/2}$ and each fixed scaled
+derivative cost $O(L^{-\alpha_p})$, since the frequency ellipsoids have radii at most
+$C L$ and the band stays away from zero after the fixed shift. The factor may be placed
+with the full cutoffs. Thus~\eqn{12b} holds unchanged with smaller $b>0$, also for the
+transposed band. The volume and boundary summations of \subsect{bands} and
+\subsect{boundary} apply verbatim. The finitely many low modes are smooth finite rank.
+This proves the claim.
+
+For clarity we give the conversion from angular to ordinary Sobolev norms. Write $T_j$
+for the real rotation fields. For smooth inputs on either space and $r\ge0$,
+\[
+                  \|\Lambda_\theta^r f\|_p\lesssim_r\|f\|_{W^{r,p}} .
+\]
+At even integer orders this follows by differentiation. Interpolate the analytic family
+of angular powers between successive even orders, using the standard torus multiplier
+bound for the imaginary powers (polynomial growth in the imaginary parameter by the
+derivative multiplier theorem~\cite{Grafakos}). The radial disintegration carries this
+bound to either space. Equivalently one may first apply the argument to finite angular
+sums. For $m$ an integer, $\|T_j^m\Lambda_\theta^{\alpha_p}
+f\|_p\lesssim\|f\|_{W^{m+\alpha_p,p}}$ by the same estimate on $T_j^m f$.
+
+For a smooth holomorphic function or its trace $v$ and integers $m\ge1$,
+\begin{equation}\label{eq:25}
+             \|v\|_{W^{m,p}}\lesssim \|v\|_p+\sum_j\|T_j^m v\|_p.
+\end{equation}
+On the boundary the tangential Cauchy--Riemann fields together with all rotations form
+an elliptic system on real covectors. A real covector annihilating the former is a
+multiple of the characteristic covector (the real form dual to the outward unit normal
+rotated by $i$). Its value on some $T_j$ is nonzero since the radial normal has a
+nonzero component at a nonzero coordinate. Use local frames of the tangential $(0,1)$
+fields and their individual $m$th powers along with $T_j^m$.
+
+These powers still have injective joint principal symbol, and the former powers
+annihilate the trace. The ordinary elliptic estimate gives~\eqn{25} on the boundary.
+The same estimate from order $-1/p$ to $m-1/p$ on the Besov scale
+$B^s_{p,p}$~\cite{Triebel} holds with the lower norm at $-1/p$. This is the classical
+smooth elliptic parametrix estimate on a compact manifold, obtained by a left inverse
+of order $-m$ modulo a smoothing operator.
+
+For the volume assertion the trace of a smooth holomorphic $v$ has $B^{-1/p}_{p,p}$
+norm bounded by $\|v\|_{L^p(\Omega)}$. Indeed pair with boundary data in
+$B^{1/p}_{q,q}$, extend by the trace right inverse to $W^{1,q}$, and multiply by smooth
+normal coefficients to make a vector $F$ with $\sum_j(\nu_{x_j}+i\nu_{y_j})F_j/2$ equal
+to the test data on the boundary, in real coordinates of $\mathbb{C}^n$.
+
+The divergence formula for $\sum_j\partial_{\bar z_j}(v F_j)$ gives the bound by
+H\"older and holomorphicity. Apply this also to $T_j^m v$, which is holomorphic. The
+negative-order elliptic boundary estimate just stated controls the trace in
+$B^{m-1/p}_{p,p}$. Harmonic Dirichlet extension on a smooth bounded domain maps that
+trace space into $W^{m,p}$ by classical elliptic boundary regularity~\cite{Triebel}.
+This proves~\eqn{25} in volume.
+
+On finite angular sums the projections commute with the rotations and have smooth
+holomorphic outputs or traces. The compensated bound and~\eqn{25} now give
+$W^{m+\alpha_p,p}\to W^{m,p}$ for each integer $m\ge0$. Density follows by smoothing
+and angular Fej\'er approximation (rotations act continuously on these spaces).
+Interpolate consecutive integer output orders for sufficiency in~\eqn{22}.
+
+\subsection{Necessity in volume and on the boundary}\label{sub:necessity}
+
+Here is a direct common test. Use $F=u^4+v^4+uv^2$ as in \sect{I}. In the original
+Reinhardt coordinates $(z_1,z_2,W_1,\eta)$ at high integer $N$, use two packets with
+$u\asymp N^{-X}$, $v\asymp N^{-Y}$, $X=1-2Y$, $Y=1/4$ or $3/8$, and $\|\eta\|\lesssim
+N^{-1/2}$. Use smooth nonnegative bumps in the scaled variables supported at
+sufficiently small fixed factors and equal to one on smaller sets of comparable size.
+In volume also require $1-|W_1|^2$ between $1/N$ and $2/N$ by a smooth bump. On the
+boundary $1-|W_1|^2=F+\|\eta\|^2$ is already $O(1/N)$. Multiply by the unit phase of
+$m_N=z_2 W_1^N$. The supports avoid its zeros and, in either measure with index
+$\iota$, the packet mass is
+\[
+                 V_Y\asymp N^{-(n-1-\iota-Y)}
+\]
+where ``mass'' denotes the measure of the support or of the smaller plateau. This uses
+$X+Y=1-Y$, the $n-3$ small complex $\eta$ variables and one extra real squared radius
+in volume. On the boundary use the regular $W_1$ graph in its angle and the other
+variables. Every fixed derivative of order $j$ is $O_j(N^j)$, so an input at $Y$ has
+$W^{t,p}$ norm $\lesssim N^t V_Y^{1/p}$ by interpolation. The projection has magnitude
+at least
+\[
+             c\, N^{-(Y+Z)/2} V_Y/\|m_N\|_2^2
+\]
+on the packet at $Z$, by the rank-one formula. Its $W^{s,p}$ norm dominates $cN^s$
+times its $L^p$ norm by angular control. Since $\|m_N\|_2^2\asymp
+N^{-(n-1-\iota)}(1+\log N)$ by \sect{I}, the norm ratio is at least
+\[
+         c\,N^{s-t+(1/2-1/p)(Y-Z)}/(1+\log N).
+\]
+Choose the order of the two packets to maximize the exponent. This proves necessity
+and~\eqn{22}.
+
+\subsection{Preservation of Sobolev order in the full class}\label{sub:sameorder}
+
+For each of the orthogonal Bergman and Szeg\H{o} projections on every domain of
+Theorem~\ref{thm:range}, with ordinary volume and surface area respectively, the
+$W^{s,p}\to W^{s,p}$ range equals the $L^p$ range for every fixed $s\ge0$. In the full
+case~\eqn{25} and the rotational estimates apply on any such domain, since the only
+transversality used is that of some rotation. For volume, smooth finite angular inputs
+project to finite sums of admissible Laurent monomials, smooth up to the boundary. The
+same holds for surface area. Commutation and interpolation give preservation of every
+order.
+
+Here is the converse at a fixed $s$, which also explains why high radial derivatives of
+an extremizing input cause no problem. Write $v=z^{a-e}$ for an admissible character,
+$N=1+|a-e|$. By~\eqn{25} at $m=1$,
+$\|v\|_{W^{1,q}}\le C N\|v\|_q$.
+There is an input $f$ of its character with
+\[
+ \|f\|_{W^{s,p}}\le C_s N^s,\qquad
+                |\langle f,v\rangle|\ge\tfrac12\|v\|_q .
+\]
+Indeed take a norming vector of $L^p$ norm one and smooth at scale $\delta=\epsilon/N$,
+for sufficiently small fixed $\epsilon$. On the boundary use symmetric local
+mollification in finitely many charts, with cutoffs $\chi_i$ satisfying
+$\sum\chi_i^2=1$ on the two sides of the convolution and the chart area factors
+included in the adjoint. The adjoint error on $v$ in $L^q$ is at most
+$C\delta\|v\|_{W^{1,q}}$ by translations, also for the smooth Jacobian factors.
+
+In volume convolve the zero extension with an even smooth probability bump supported at
+that scale and restrict. This is self-adjoint for the pairing. The translation error on
+the zero extension of $v$ is at most
+\[
+ C\delta\|v\|_{W^{1,q}}
+ +C\|v\|_{L^q(\{\operatorname{dist}(\cdot,\partial G)<2\delta\})}.
+\]
+Use line integration on the interior and the triangle inequality near the boundary. The
+last norm to the $q$th power is bounded by $C\delta(\|v\|_q^q+\|v\|_q^{q-1}\|\nabla
+v\|_q)$ by the one-dimensional fundamental theorem on a fixed normal collar applied to
+$|v|^q$. Hence the relative pairing error is $O(\epsilon+\epsilon^{1/q})$. Both
+smoothing procedures cost $O_s(\delta^{-s})$ from $L^p$ to $W^{s,p}$ by differentiating
+and interpolating. Restore the desired character by averaging rotations, uniformly
+bounded in these norms, without changing the pairing. This proves the assertion.
+
+If the same-order estimate holds, apply it to $f$. By angular control the output norm
+is at least $c N^s\|v\|_p|\langle f,v\rangle|/\|v\|_2^2$. Cancelling $N^s$ gives
+uniformity of all character norms, so \sect{III} proves $L^p$ boundedness. This
+completes the proof of Theorem~\ref{thm:range}. The argument also gives the necessary
+bound $R_p(a)\lesssim N^{t-s}$ for any $W^{t,p}\to W^{s,p}$ estimate, with
+$R_p(a)=\|v\|_p\|v\|_q/\|v\|_2^2$.
+
+\section*{Author contributions and AI disclosure}
+\pdfbookmark[1]{Author contributions and AI disclosure}{disclosure}
+\begingroup\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par\endgroup
+
+\begin{thebibliography}{99}
+\pdfbookmark[1]{References}{references}
+\small
+\setlength{\itemsep}{4pt plus 1pt}
+
+\bibitem{Ball}
+K.~Ball, An elementary introduction to modern convex geometry,
+in \emph{Flavors of Geometry}, Math. Sci. Res. Inst. Publ.~31,
+Cambridge University Press, Cambridge, 1997, 1--58.
+
+\bibitem{BPR}
+S.~Basu, R.~Pollack and M.-F.~Roy, \emph{Algorithms in Real Algebraic
+Geometry}, 2nd ed., Algorithms Comput. Math.~10, Springer, Berlin, 2006.
+
+\bibitem{Catlin}
+D.~Catlin, Subelliptic estimates for the $\bar\partial$-Neumann problem
+on pseudoconvex domains, \emph{Ann. of Math.} (2) \textbf{126} (1987),
+131--191. \doi{10.2307/1971347}.
+
+\bibitem{FK}
+G.~B. Folland and J.~J. Kohn, \emph{The Neumann Problem for the
+Cauchy--Riemann Complex}, Ann. of Math. Stud.~75, Princeton University
+Press, Princeton, NJ, 1972.
+
+\bibitem{FIK}
+S.~Fu, A.~V. Isaev and S.~G. Krantz, Finite type conditions on Reinhardt
+domains, \emph{Complex Variables Theory Appl.} \textbf{31} (1996).
+\doi{10.1080/17476939608814973}.
+
+\bibitem{Grafakos}
+L.~Grafakos, \emph{Classical Fourier Analysis}, 3rd ed.,
+Grad. Texts in Math.~249, Springer, New York, 2014.
+
+\bibitem{Hormander}
+L.~H\"ormander, $L^2$ estimates and existence theorems for the
+$\bar\partial$ operator, \emph{Acta Math.} \textbf{113} (1965), 89--152.
+
+\bibitem{SCV}
+L.~H\"ormander, \emph{An Introduction to Complex Analysis in Several
+Variables}, 3rd ed., North-Holland Math. Library~7, North-Holland,
+Amsterdam, 1990.
+
+\bibitem{Kohn}
+J.~J. Kohn, Subellipticity of the $\bar\partial$-Neumann problem on
+pseudo-convex domains: sufficient conditions, \emph{Acta Math.}
+\textbf{142} (1979), 79--122.
+
+\bibitem{MSB}
+J.~D. McNeal and E.~M. Stein, Mapping properties of the Bergman
+projection on convex domains of finite type, \emph{Duke Math. J.}
+\textbf{73} (1994), 177--199.
+
+\bibitem{MSS}
+J.~D. McNeal and E.~M. Stein, The Szeg\H{o} projection on convex
+domains, \emph{Math. Z.} \textbf{224} (1997), 519--553.
+
+\bibitem{Stein}
+E.~M. Stein, \emph{Harmonic Analysis: Real-Variable Methods,
+Orthogonality, and Oscillatory Integrals}, Princeton Math. Ser.~43,
+Princeton University Press, Princeton, NJ, 1993.
+
+\bibitem{Straube}
+E.~J. Straube, \emph{Lectures on the $L^2$-Sobolev Theory of the
+$\bar\partial$-Neumann Problem}, ESI Lectures in Mathematics and Physics,
+European Mathematical Society, Z\"urich, 2010.
+
+\bibitem{Triebel}
+H.~Triebel, \emph{Interpolation Theory, Function Spaces, Differential
+Operators}, North-Holland Math. Library~18, North-Holland, Amsterdam, 1978.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, \emph{Finite-type domains with Bergman projection
+bounded only on $L^2$}, preprint, Zenodo. \doi{10.5281/zenodo.25695364}.
+
+\end{thebibliography}
+
+\end{document}
